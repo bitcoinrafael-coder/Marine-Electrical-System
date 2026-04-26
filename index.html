@@ -1,0 +1,1957 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marine Electrical System – Bulk Carrier 50,000 DWT | Rafael Sukirno, CE</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Barlow+Condensed:wght@300;400;600;700&family=Share+Tech+Mono&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#040d1a;
+  --navy2:#071428;
+  --navy3:#0a1e38;
+  --cyan:#00d4ff;
+  --cyan2:#00a8cc;
+  --cyan3:#00fff7;
+  --gold:#f0a500;
+  --gold2:#ffd060;
+  --green:#00ff88;
+  --red:#ff4060;
+  --orange:#ff8800;
+  --purple:#8844ff;
+  --text:#c8e0f0;
+  --text2:#7aa8c8;
+  --border:rgba(0,212,255,0.2);
+  --glow:0 0 20px rgba(0,212,255,0.3);
+  --glow2:0 0 40px rgba(0,212,255,0.2);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--navy);
+  color:var(--text);
+  font-family:'Barlow',sans-serif;
+  overflow-x:hidden;
+  line-height:1.6;
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--navy2)}
+::-webkit-scrollbar-thumb{background:var(--cyan2);border-radius:3px}
+
+/* NAVBAR */
+#navbar{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  background:rgba(4,13,26,0.95);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  padding:0 20px;
+}
+.nav-inner{
+  max-width:1400px;margin:0 auto;
+  display:flex;align-items:center;gap:0;
+}
+.nav-brand{
+  font-family:'Orbitron',monospace;
+  font-size:0.75rem;font-weight:700;
+  color:var(--cyan);letter-spacing:2px;
+  padding:14px 20px 14px 0;
+  border-right:1px solid var(--border);
+  white-space:nowrap;flex-shrink:0;
+}
+.nav-brand span{color:var(--gold)}
+.nav-links{
+  display:flex;flex-wrap:nowrap;overflow-x:auto;
+  gap:0;flex:1;padding:0 10px;
+  scrollbar-width:none;
+}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links a{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:0.72rem;font-weight:600;
+  color:var(--text2);
+  text-decoration:none;
+  padding:16px 10px;
+  letter-spacing:0.5px;
+  white-space:nowrap;
+  border-bottom:2px solid transparent;
+  transition:all 0.2s;
+  text-transform:uppercase;
+}
+.nav-links a:hover,.nav-links a.active{
+  color:var(--cyan);
+  border-bottom-color:var(--cyan);
+}
+
+/* HERO */
+#home{
+  min-height:100vh;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% 0%,rgba(0,100,160,0.25) 0%,transparent 70%),
+    linear-gradient(180deg,var(--navy) 0%,var(--navy2) 100%);
+  display:flex;flex-direction:column;
+  justify-content:center;align-items:center;
+  text-align:center;
+  padding:120px 20px 80px;
+  position:relative;overflow:hidden;
+}
+.hero-grid{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(0,212,255,0.05) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,212,255,0.05) 1px,transparent 1px);
+  background-size:60px 60px;
+  animation:gridMove 20s linear infinite;
+}
+@keyframes gridMove{from{transform:translateY(0)}to{transform:translateY(60px)}}
+.hero-badge{
+  font-family:'Share Tech Mono',monospace;
+  font-size:0.7rem;color:var(--cyan);
+  letter-spacing:3px;text-transform:uppercase;
+  border:1px solid var(--border);
+  padding:6px 16px;border-radius:20px;
+  margin-bottom:24px;
+  background:rgba(0,212,255,0.05);
+  animation:fadeUp 0.8s ease both;
+}
+.hero-title{
+  font-family:'Orbitron',monospace;
+  font-size:clamp(1.8rem,5vw,4rem);
+  font-weight:900;
+  line-height:1.1;
+  margin-bottom:16px;
+  animation:fadeUp 0.8s 0.1s ease both;
+}
+.hero-title span{
+  background:linear-gradient(135deg,var(--cyan),var(--cyan3));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.hero-subtitle{
+  font-size:clamp(1rem,2.5vw,1.3rem);
+  color:var(--text2);max-width:700px;
+  animation:fadeUp 0.8s 0.2s ease both;
+  margin-bottom:32px;
+  font-weight:300;
+}
+.hero-stats{
+  display:flex;gap:32px;flex-wrap:wrap;justify-content:center;
+  animation:fadeUp 0.8s 0.3s ease both;
+  margin-bottom:40px;
+}
+.stat-box{
+  text-align:center;
+  padding:16px 24px;
+  border:1px solid var(--border);
+  border-radius:8px;
+  background:rgba(0,212,255,0.05);
+}
+.stat-num{
+  font-family:'Orbitron',monospace;
+  font-size:1.8rem;font-weight:900;
+  color:var(--cyan);
+}
+.stat-label{
+  font-size:0.75rem;color:var(--text2);
+  font-family:'Barlow Condensed',sans-serif;
+  letter-spacing:1px;text-transform:uppercase;
+}
+.hero-btns{
+  display:flex;gap:16px;flex-wrap:wrap;justify-content:center;
+  animation:fadeUp 0.8s 0.4s ease both;
+}
+.btn-primary{
+  background:linear-gradient(135deg,var(--cyan),var(--cyan2));
+  color:var(--navy);font-weight:700;
+  padding:14px 32px;border-radius:6px;
+  border:none;cursor:pointer;
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:1rem;letter-spacing:1px;
+  text-transform:uppercase;text-decoration:none;
+  transition:all 0.2s;display:inline-block;
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(0,212,255,0.4)}
+.btn-outline{
+  border:1px solid var(--cyan);color:var(--cyan);
+  padding:14px 32px;border-radius:6px;
+  background:transparent;cursor:pointer;
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:1rem;letter-spacing:1px;
+  text-transform:uppercase;text-decoration:none;
+  transition:all 0.2s;display:inline-block;
+}
+.btn-outline:hover{background:rgba(0,212,255,0.1);transform:translateY(-2px)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+/* SECTIONS */
+section{
+  padding:80px 20px;
+  max-width:1400px;margin:0 auto;
+}
+.section-header{
+  text-align:center;margin-bottom:60px;
+}
+.section-tag{
+  font-family:'Share Tech Mono',monospace;
+  font-size:0.7rem;color:var(--gold);
+  letter-spacing:3px;text-transform:uppercase;
+  margin-bottom:12px;display:block;
+}
+.section-title{
+  font-family:'Orbitron',monospace;
+  font-size:clamp(1.4rem,3vw,2.2rem);
+  font-weight:700;margin-bottom:16px;
+}
+.section-title span{color:var(--cyan)}
+.section-desc{
+  color:var(--text2);max-width:700px;
+  margin:0 auto;font-size:0.95rem;
+}
+/* DIVIDER */
+.divider{
+  height:1px;
+  background:linear-gradient(90deg,transparent,var(--border),transparent);
+  margin:0;
+}
+.section-wrapper{
+  background:var(--navy2);
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  margin-bottom:0;
+}
+.section-wrapper:nth-child(even){background:var(--navy)}
+
+/* FLOW DIAGRAM */
+.flow-diagram{
+  display:flex;align-items:center;justify-content:center;
+  flex-wrap:wrap;gap:0;margin:40px 0;
+  position:relative;
+}
+.flow-node{
+  background:var(--navy3);
+  border:1px solid var(--border);
+  border-radius:10px;padding:20px 16px;
+  text-align:center;cursor:pointer;
+  transition:all 0.3s;min-width:110px;
+  position:relative;
+  overflow:hidden;
+}
+.flow-node::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(0,212,255,0.05),transparent);
+  opacity:0;transition:0.3s;
+}
+.flow-node:hover{
+  border-color:var(--cyan);
+  transform:translateY(-4px);
+  box-shadow:var(--glow);
+}
+.flow-node:hover::before{opacity:1}
+.flow-icon{font-size:2rem;margin-bottom:8px;display:block}
+.flow-label{
+  font-family:'Orbitron',monospace;
+  font-size:0.65rem;font-weight:700;
+  color:var(--cyan);letter-spacing:1px;
+  text-transform:uppercase;
+}
+.flow-sub{
+  font-size:0.65rem;color:var(--text2);
+  margin-top:4px;
+  font-family:'Share Tech Mono',monospace;
+}
+.flow-arrow{
+  color:var(--cyan);font-size:1.5rem;
+  padding:0 8px;flex-shrink:0;
+  animation:arrowPulse 1.5s ease-in-out infinite;
+}
+@keyframes arrowPulse{
+  0%,100%{opacity:0.4;transform:translateX(0)}
+  50%{opacity:1;transform:translateX(4px)}
+}
+.power-flow-bar{
+  height:3px;
+  background:linear-gradient(90deg,var(--cyan),var(--cyan3));
+  border-radius:3px;
+  margin:8px 0 0;
+  animation:flowBar 2s ease-in-out infinite;
+}
+@keyframes flowBar{
+  0%,100%{opacity:0.3}50%{opacity:1}
+}
+
+/* CARDS */
+.cards-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
+  gap:20px;
+}
+.card{
+  background:var(--navy3);
+  border:1px solid var(--border);
+  border-radius:12px;padding:28px;
+  transition:all 0.3s;cursor:pointer;
+  position:relative;overflow:hidden;
+}
+.card::after{
+  content:'';
+  position:absolute;bottom:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--cyan),var(--gold));
+  transform:scaleX(0);transition:0.3s;
+  transform-origin:left;
+}
+.card:hover{
+  border-color:var(--cyan);
+  transform:translateY(-4px);
+  box-shadow:var(--glow2);
+}
+.card:hover::after{transform:scaleX(1)}
+.card-icon{
+  font-size:2.2rem;margin-bottom:16px;
+  display:block;
+}
+.card-title{
+  font-family:'Orbitron',monospace;
+  font-size:0.9rem;font-weight:700;
+  color:var(--cyan);margin-bottom:8px;
+  letter-spacing:1px;
+}
+.card-eng{
+  font-size:0.75rem;color:var(--gold);
+  font-family:'Share Tech Mono',monospace;
+  margin-bottom:12px;
+}
+.card-desc{color:var(--text2);font-size:0.88rem;line-height:1.6}
+.card-tag{
+  display:inline-block;margin-top:16px;
+  font-size:0.7rem;color:var(--navy);
+  background:var(--cyan);
+  padding:3px 10px;border-radius:10px;
+  font-weight:600;font-family:'Barlow Condensed',sans-serif;
+  letter-spacing:0.5px;
+}
+
+/* TECHNICAL TABLE */
+.tech-table{
+  width:100%;border-collapse:collapse;
+  margin:20px 0;
+}
+.tech-table th{
+  background:rgba(0,212,255,0.1);
+  color:var(--cyan);
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:0.85rem;letter-spacing:1px;
+  text-transform:uppercase;padding:12px 16px;
+  border-bottom:1px solid var(--border);
+  text-align:left;
+}
+.tech-table td{
+  padding:12px 16px;
+  border-bottom:1px solid rgba(0,212,255,0.08);
+  font-size:0.88rem;color:var(--text);
+  vertical-align:top;
+}
+.tech-table tr:hover td{background:rgba(0,212,255,0.03)}
+.tech-table td:first-child{
+  color:var(--gold);
+  font-family:'Share Tech Mono',monospace;
+  font-size:0.82rem;
+}
+
+/* CONVERSION DIAGRAM */
+.conv-diagram{
+  display:flex;align-items:center;justify-content:center;
+  flex-wrap:wrap;gap:12px;margin:32px 0;
+}
+.conv-box{
+  background:var(--navy3);border:1px solid var(--border);
+  border-radius:8px;padding:16px 20px;
+  text-align:center;min-width:100px;
+}
+.conv-box.highlight{
+  border-color:var(--gold);
+  background:rgba(240,165,0,0.08);
+}
+.conv-box.dc-box{
+  border-color:var(--green);
+  background:rgba(0,255,136,0.05);
+}
+.conv-label{
+  font-family:'Orbitron',monospace;
+  font-size:0.75rem;font-weight:700;
+  color:var(--cyan);letter-spacing:1px;
+}
+.conv-sub{font-size:0.68rem;color:var(--text2);margin-top:4px}
+.conv-arrow{
+  font-size:1.8rem;color:var(--cyan);
+  animation:arrowPulse 1.5s ease-in-out infinite;
+}
+
+/* SPEC BLOCK */
+.spec-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(250px,1fr));
+  gap:16px;margin:24px 0;
+}
+.spec-item{
+  background:rgba(0,212,255,0.04);
+  border:1px solid var(--border);
+  border-left:3px solid var(--cyan);
+  border-radius:6px;padding:16px;
+}
+.spec-key{
+  font-family:'Share Tech Mono',monospace;
+  font-size:0.75rem;color:var(--gold);
+  text-transform:uppercase;letter-spacing:1px;
+  margin-bottom:6px;
+}
+.spec-val{font-size:0.9rem;color:var(--text);font-weight:600}
+.spec-note{font-size:0.75rem;color:var(--text2);margin-top:4px}
+
+/* GLOSSARY */
+.glossary-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(320px,1fr));
+  gap:16px;
+}
+.gloss-item{
+  background:var(--navy3);
+  border:1px solid var(--border);
+  border-radius:8px;padding:20px;
+  transition:all 0.2s;
+}
+.gloss-item:hover{border-color:var(--cyan2)}
+.gloss-term{
+  font-family:'Orbitron',monospace;
+  font-size:0.85rem;font-weight:700;
+  color:var(--cyan);margin-bottom:4px;
+}
+.gloss-arti{
+  font-size:0.82rem;color:var(--gold);
+  font-style:italic;margin-bottom:8px;
+}
+.gloss-fungsi{font-size:0.82rem;color:var(--text2)}
+.gloss-search{
+  width:100%;padding:14px 20px;
+  background:var(--navy3);
+  border:1px solid var(--border);
+  border-radius:8px;color:var(--text);
+  font-family:'Barlow',sans-serif;font-size:0.95rem;
+  margin-bottom:24px;outline:none;
+  transition:border-color 0.2s;
+}
+.gloss-search:focus{border-color:var(--cyan)}
+
+/* REFERENCES */
+.ref-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(200px,1fr));
+  gap:16px;
+}
+.ref-card{
+  background:var(--navy3);
+  border:1px solid var(--border);
+  border-radius:10px;padding:24px;
+  text-align:center;
+  text-decoration:none;
+  transition:all 0.3s;
+  display:block;
+}
+.ref-card:hover{
+  border-color:var(--cyan);
+  transform:translateY(-4px);
+  box-shadow:var(--glow);
+}
+.ref-logo{font-size:2.5rem;margin-bottom:12px;display:block}
+.ref-name{
+  font-family:'Orbitron',monospace;
+  font-size:0.9rem;font-weight:700;
+  color:var(--cyan);margin-bottom:6px;
+}
+.ref-desc{font-size:0.78rem;color:var(--text2)}
+
+/* MODAL */
+.modal-overlay{
+  position:fixed;inset:0;z-index:9999;
+  background:rgba(4,13,26,0.92);
+  backdrop-filter:blur(8px);
+  display:flex;align-items:center;justify-content:center;
+  padding:20px;opacity:0;pointer-events:none;
+  transition:opacity 0.3s;
+}
+.modal-overlay.active{opacity:1;pointer-events:all}
+.modal{
+  background:var(--navy2);
+  border:1px solid var(--cyan2);
+  border-radius:16px;
+  max-width:700px;width:100%;
+  max-height:85vh;overflow-y:auto;
+  padding:40px;
+  box-shadow:0 0 60px rgba(0,212,255,0.2);
+  transform:translateY(20px);
+  transition:transform 0.3s;
+}
+.modal-overlay.active .modal{transform:translateY(0)}
+.modal-close{
+  position:sticky;top:0;float:right;
+  background:rgba(255,64,96,0.2);border:1px solid var(--red);
+  color:var(--red);width:36px;height:36px;
+  border-radius:6px;cursor:pointer;font-size:1.1rem;
+  transition:all 0.2s;z-index:1;
+}
+.modal-close:hover{background:var(--red);color:white}
+.modal-tag{
+  font-family:'Share Tech Mono',monospace;
+  font-size:0.7rem;color:var(--gold);
+  letter-spacing:2px;text-transform:uppercase;
+  margin-bottom:8px;display:block;
+}
+.modal-title{
+  font-family:'Orbitron',monospace;
+  font-size:1.4rem;font-weight:700;
+  color:var(--cyan);margin-bottom:6px;
+}
+.modal-eng{
+  font-family:'Share Tech Mono',monospace;
+  font-size:0.82rem;color:var(--text2);
+  margin-bottom:24px;
+  padding-bottom:20px;
+  border-bottom:1px solid var(--border);
+}
+.modal-section{margin-bottom:20px}
+.modal-section h4{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:0.75rem;color:var(--gold);
+  letter-spacing:2px;text-transform:uppercase;
+  margin-bottom:10px;
+}
+.modal-section p{font-size:0.9rem;color:var(--text);line-height:1.7}
+.modal-diagram{
+  background:var(--navy3);
+  border:1px solid var(--border);
+  border-radius:8px;padding:20px;
+  margin-top:16px;
+  font-family:'Share Tech Mono',monospace;
+  font-size:0.8rem;color:var(--cyan);
+  text-align:center;line-height:2;
+}
+.modal-specs{
+  display:grid;grid-template-columns:1fr 1fr;gap:12px;
+  margin-top:16px;
+}
+.mspec{
+  background:rgba(0,212,255,0.05);
+  border:1px solid var(--border);
+  border-radius:6px;padding:12px;
+}
+.mspec-key{font-size:0.72rem;color:var(--text2);margin-bottom:4px}
+.mspec-val{font-size:0.85rem;color:var(--text);font-weight:600}
+
+/* TABS */
+.tabs{display:flex;gap:4px;margin-bottom:24px;flex-wrap:wrap}
+.tab-btn{
+  padding:10px 20px;
+  background:var(--navy3);
+  border:1px solid var(--border);
+  border-radius:6px;color:var(--text2);
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:0.88rem;font-weight:600;
+  letter-spacing:0.5px;cursor:pointer;
+  transition:all 0.2s;text-transform:uppercase;
+}
+.tab-btn:hover,.tab-btn.active{
+  background:rgba(0,212,255,0.1);
+  border-color:var(--cyan);color:var(--cyan);
+}
+.tab-content{display:none}
+.tab-content.active{display:block}
+
+/* PROTECTION BADGES */
+.prot-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+  gap:16px;
+}
+.prot-card{
+  border-radius:10px;padding:24px;
+  border-left:4px solid;
+}
+.prot-card.danger{
+  background:rgba(255,64,96,0.08);
+  border-left-color:var(--red);
+}
+.prot-card.warn{
+  background:rgba(255,136,0,0.08);
+  border-left-color:var(--orange);
+}
+.prot-card.info{
+  background:rgba(0,212,255,0.08);
+  border-left-color:var(--cyan);
+}
+.prot-title{
+  font-family:'Orbitron',monospace;
+  font-size:0.85rem;font-weight:700;
+  margin-bottom:8px;
+}
+.prot-card.danger .prot-title{color:var(--red)}
+.prot-card.warn .prot-title{color:var(--orange)}
+.prot-card.info .prot-title{color:var(--cyan)}
+.prot-desc{font-size:0.85rem;color:var(--text2);line-height:1.6}
+
+/* FOOTER */
+footer{
+  background:var(--navy2);
+  border-top:1px solid var(--border);
+  padding:40px 20px;
+  text-align:center;
+}
+.footer-brand{
+  font-family:'Orbitron',monospace;
+  font-size:0.9rem;color:var(--cyan);
+  font-weight:700;letter-spacing:2px;
+  margin-bottom:8px;
+}
+.footer-credit{
+  font-size:0.82rem;color:var(--text2);
+  margin-bottom:16px;
+}
+.footer-credit span{color:var(--gold)}
+.footer-copy{font-size:0.75rem;color:var(--text2);opacity:0.6}
+
+/* BACK TO TOP */
+#backTop{
+  position:fixed;bottom:30px;right:30px;
+  background:var(--cyan);color:var(--navy);
+  width:44px;height:44px;border-radius:8px;
+  border:none;cursor:pointer;font-size:1.2rem;
+  z-index:999;transition:all 0.2s;
+  opacity:0;pointer-events:none;
+  box-shadow:0 4px 20px rgba(0,212,255,0.4);
+}
+#backTop.visible{opacity:1;pointer-events:all}
+#backTop:hover{transform:translateY(-3px)}
+
+/* HIGHLIGHT BOX */
+.highlight-box{
+  background:rgba(0,212,255,0.06);
+  border:1px solid var(--border);
+  border-left:4px solid var(--cyan);
+  border-radius:0 8px 8px 0;
+  padding:20px 24px;
+  margin:20px 0;
+}
+.highlight-box.gold{
+  background:rgba(240,165,0,0.06);
+  border-left-color:var(--gold);
+}
+.highlight-box h4{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:0.8rem;color:var(--cyan);
+  letter-spacing:2px;text-transform:uppercase;
+  margin-bottom:10px;
+}
+.highlight-box.gold h4{color:var(--gold)}
+.highlight-box p{font-size:0.9rem;line-height:1.7}
+
+/* MOTOR DIAGRAM */
+.motor-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+  gap:16px;
+}
+.motor-card{
+  background:var(--navy3);border:1px solid var(--border);
+  border-radius:10px;padding:20px;
+  border-top:3px solid var(--cyan);
+  transition:all 0.2s;
+}
+.motor-card:hover{border-top-color:var(--gold);transform:translateY(-3px)}
+.motor-type{
+  font-family:'Orbitron',monospace;
+  font-size:0.82rem;font-weight:700;
+  color:var(--cyan);margin-bottom:6px;
+}
+.motor-desc{font-size:0.82rem;color:var(--text2);line-height:1.6;margin-bottom:10px}
+.motor-badge{
+  font-size:0.7rem;
+  padding:3px 10px;border-radius:10px;
+  font-weight:600;font-family:'Barlow Condensed',sans-serif;
+}
+.motor-badge.green{background:rgba(0,255,136,0.15);color:var(--green);border:1px solid var(--green)}
+.motor-badge.gold{background:rgba(240,165,0,0.15);color:var(--gold);border:1px solid var(--gold)}
+.motor-badge.cyan{background:rgba(0,212,255,0.15);color:var(--cyan);border:1px solid var(--cyan)}
+.motor-badge.purple{background:rgba(136,68,255,0.15);color:var(--purple);border:1px solid var(--purple)}
+
+/* NAV MOBILE HINT */
+.nav-scroll-hint{
+  font-size:0.65rem;color:var(--text2);
+  padding:0 10px;
+  opacity:0.6;
+  flex-shrink:0;
+}
+
+/* TWO COL */
+.two-col{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:24px;
+}
+@media(max-width:700px){
+  .two-col{grid-template-columns:1fr}
+  .modal-specs{grid-template-columns:1fr}
+  .flow-diagram{flex-direction:column}
+  .flow-arrow{transform:rotate(90deg)}
+  .conv-arrow{transform:rotate(90deg)}
+  .conv-diagram{flex-direction:column}
+}
+
+/* VOLTAGE LEVEL INDICATOR */
+.volt-scale{
+  display:flex;flex-direction:column;gap:8px;
+  margin:20px 0;
+}
+.volt-item{
+  display:flex;align-items:center;gap:12px;
+}
+.volt-bar{
+  height:8px;border-radius:4px;
+  flex-shrink:0;
+}
+.volt-label{
+  font-family:'Share Tech Mono',monospace;
+  font-size:0.78rem;color:var(--text2);
+  min-width:200px;
+}
+
+/* ANIMATED POWER LINE */
+.power-line-container{
+  position:relative;height:60px;
+  background:var(--navy3);
+  border-radius:8px;margin:20px 0;
+  overflow:hidden;display:flex;
+  align-items:center;padding:0 20px;
+}
+.power-line-label{
+  font-family:'Share Tech Mono',monospace;
+  font-size:0.75rem;color:var(--text2);
+  z-index:1;
+}
+.power-line-anim{
+  position:absolute;top:50%;left:0;right:0;
+  height:2px;background:linear-gradient(90deg,transparent,var(--cyan),transparent);
+  animation:powerFlow 2s linear infinite;
+}
+@keyframes powerFlow{
+  from{transform:translateX(-100%)}
+  to{transform:translateX(100%)}
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <div class="nav-brand">⚡ <span>MES</span> MARITIME</div>
+    <div class="nav-links">
+      <a href="#home" class="active">Home</a>
+      <a href="#overview">System Overview</a>
+      <a href="#generator">Generator</a>
+      <a href="#msb">MSB</a>
+      <a href="#distribution">Distribution</a>
+      <a href="#ac3phase">AC 3 Phase</a>
+      <a href="#ac1phase">AC 1 Phase</a>
+      <a href="#acdc">AC to DC</a>
+      <a href="#transformer">Transformer</a>
+      <a href="#nontransformer">Non-Transformer</a>
+      <a href="#protection">Protection</a>
+      <a href="#motor">Motor & Starter</a>
+      <a href="#dcsystem">DC System</a>
+      <a href="#glossary">Glossary</a>
+      <a href="#references">References</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="home" style="max-width:100%;padding:0">
+  <div style="min-height:100vh;background:radial-gradient(ellipse 80% 50% at 50% 0%,rgba(0,100,160,0.25) 0%,transparent 70%),linear-gradient(180deg,var(--navy) 0%,var(--navy2) 100%);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:120px 20px 80px;position:relative;overflow:hidden;">
+    <div class="hero-grid"></div>
+    <div style="position:relative;z-index:1">
+      <div class="hero-badge">🚢 POLITEKNIK PELAYARAN SURABAYA · UNIVERSITAS HANG TUAH</div>
+      <h1 class="hero-title"><span>Marine Electrical System</span><br>Bulk Carrier 50,000 DWT</h1>
+      <p class="hero-subtitle">Alur kelistrikan dari pembangkitan hingga distribusi dan konversi daya pada kapal bulk carrier modern</p>
+      <div class="hero-stats">
+        <div class="stat-box">
+          <div class="stat-num">440V</div>
+          <div class="stat-label">Main Voltage</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">60Hz</div>
+          <div class="stat-label">Frequency</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">3×</div>
+          <div class="stat-label">AC 3 Phase</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">50K</div>
+          <div class="stat-label">DWT Bulk Carrier</div>
+        </div>
+      </div>
+      <div class="hero-btns">
+        <a href="#overview" class="btn-primary">Mulai Belajar</a>
+        <a href="#glossary" class="btn-outline">Lihat Glossary</a>
+      </div>
+      <div style="margin-top:24px;font-family:'Share Tech Mono',monospace;font-size:0.72rem;color:var(--gold)">
+        Developed by Rafael Sukirno, CE
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SYSTEM OVERVIEW -->
+<div class="section-wrapper" id="overview-wrapper">
+<section id="overview">
+  <div class="section-header">
+    <span class="section-tag">// SECTION 01</span>
+    <h2 class="section-title">System <span>Overview</span></h2>
+    <p class="section-desc">Gambaran umum alur sistem kelistrikan dari sumber daya hingga beban pada MV Nusantara Jaya, Bulk Carrier 50,000 DWT.</p>
+  </div>
+
+  <div class="highlight-box">
+    <h4>Konfigurasi Utama</h4>
+    <p>MV Nusantara Jaya menggunakan sistem distribusi <strong>AC 3 Phase, 440V, 60Hz</strong> sebagai sistem tenaga utama. Power dibangkitkan oleh <strong>Diesel Generator</strong> dan didistribusikan melalui <strong>Main Switch Board (MSB)</strong> ke seluruh beban kapal.</p>
+  </div>
+
+  <div class="flow-diagram" style="margin:40px 0">
+    <div class="flow-node" onclick="openModal('diesel')">
+      <span class="flow-icon">🔧</span>
+      <div class="flow-label">Diesel Engine</div>
+      <div class="flow-sub">Prime Mover</div>
+      <div class="power-flow-bar"></div>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node" onclick="openModal('generator')">
+      <span class="flow-icon">⚡</span>
+      <div class="flow-label">Generator</div>
+      <div class="flow-sub">440V / 60Hz</div>
+      <div class="power-flow-bar"></div>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node" onclick="openModal('avr')">
+      <span class="flow-icon">📊</span>
+      <div class="flow-label">AVR</div>
+      <div class="flow-sub">Auto Voltage Reg.</div>
+      <div class="power-flow-bar"></div>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node" onclick="openModal('msb')">
+      <span class="flow-icon">🔌</span>
+      <div class="flow-label">MSB</div>
+      <div class="flow-sub">Main Switch Board</div>
+      <div class="power-flow-bar"></div>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node" onclick="openModal('busbar')">
+      <span class="flow-icon">〰️</span>
+      <div class="flow-label">Busbar</div>
+      <div class="flow-sub">3 Phase Rail</div>
+      <div class="power-flow-bar"></div>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node" onclick="openModal('mcc')">
+      <span class="flow-icon">🎛️</span>
+      <div class="flow-label">MCC</div>
+      <div class="flow-sub">Motor Control Center</div>
+      <div class="power-flow-bar"></div>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node" onclick="openModal('load')">
+      <span class="flow-icon">💡</span>
+      <div class="flow-label">Load</div>
+      <div class="flow-sub">Motor / Lighting</div>
+      <div class="power-flow-bar"></div>
+    </div>
+  </div>
+  <p style="text-align:center;font-size:0.8rem;color:var(--text2);margin-bottom:40px">👆 Klik setiap node untuk melihat detail komponen</p>
+
+  <div class="spec-grid">
+    <div class="spec-item">
+      <div class="spec-key">Main Voltage</div>
+      <div class="spec-val">440 VAC</div>
+      <div class="spec-note">Distribusi AC 3 Phase ke motor kapal</div>
+    </div>
+    <div class="spec-item">
+      <div class="spec-key">Frequency</div>
+      <div class="spec-val">60 Hz</div>
+      <div class="spec-note">Standar kapal internasional</div>
+    </div>
+    <div class="spec-item">
+      <div class="spec-key">Lighting Voltage</div>
+      <div class="spec-val">220 VAC</div>
+      <div class="spec-note">AC 1 Phase untuk penerangan & alat kecil</div>
+    </div>
+    <div class="spec-item">
+      <div class="spec-key">DC Control Voltage</div>
+      <div class="spec-val">24 VDC</div>
+      <div class="spec-note">Panel kontrol, PLC, alarm, UPS</div>
+    </div>
+    <div class="spec-item">
+      <div class="spec-key">Emergency Voltage</div>
+      <div class="spec-val">110 VDC</div>
+      <div class="spec-note">Emergency lighting & battery bank</div>
+    </div>
+    <div class="spec-item">
+      <div class="spec-key">Generator Capacity</div>
+      <div class="spec-val">3 × 1.500 kW</div>
+      <div class="spec-note">Tiga unit diesel generator paralel</div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- GENERATOR SYSTEM -->
+<div class="section-wrapper">
+<section id="generator">
+  <div class="section-header">
+    <span class="section-tag">// SECTION 02</span>
+    <h2 class="section-title">Generator <span>System</span></h2>
+    <p class="section-desc">Sistem pembangkitan tenaga listrik di atas kapal menggunakan Diesel Generator sebagai sumber utama daya listrik.</p>
+  </div>
+  <div class="cards-grid">
+    <div class="card" onclick="openModal('diesel-gen')">
+      <span class="card-icon">🔧</span>
+      <div class="card-title">Diesel Generator</div>
+      <div class="card-eng">Diesel Engine + Alternator (AC Generator)</div>
+      <div class="card-desc">Unit pembangkit utama yang mengubah energi kimia (bahan bakar) menjadi energi mekanik melalui diesel engine, kemudian dikonversi menjadi energi listrik oleh alternator.</div>
+      <span class="card-tag">Prime Mover</span>
+    </div>
+    <div class="card" onclick="openModal('avr-detail')">
+      <span class="card-icon">📊</span>
+      <div class="card-title">AVR</div>
+      <div class="card-eng">Automatic Voltage Regulator</div>
+      <div class="card-desc">Perangkat elektronik yang mengatur tegangan output generator agar tetap stabil pada nilai nominal 440V meskipun beban berubah-ubah.</div>
+      <span class="card-tag">Voltage Control</span>
+    </div>
+    <div class="card" onclick="openModal('pmg-detail')">
+      <span class="card-icon">🧲</span>
+      <div class="card-title">PMG</div>
+      <div class="card-eng">Permanent Magnet Generator</div>
+      <div class="card-desc">Generator kecil yang memberikan eksitasi awal untuk AVR. Menggunakan magnet permanen sehingga tidak memerlukan sumber eksitasi eksternal.</div>
+      <span class="card-tag">Excitation</span>
+    </div>
+    <div class="card" onclick="openModal('sync-detail')">
+      <span class="card-icon">🔄</span>
+      <div class="card-title">Synchronization</div>
+      <div class="card-eng">Parallel Generator Synchronization</div>
+      <div class="card-desc">Proses menyamakan voltage, frekuensi, fase, dan urutan fase dua generator sebelum dihubungkan secara paralel ke busbar MSB.</div>
+      <span class="card-tag">Parallel Operation</span>
+    </div>
+    <div class="card" onclick="openModal('loadshare')">
+      <span class="card-icon">⚖️</span>
+      <div class="card-title">Load Sharing</div>
+      <div class="card-eng">Active Power Load Sharing</div>
+      <div class="card-desc">Pembagian beban secara proporsional antara dua atau lebih generator yang beroperasi paralel agar masing-masing tidak overload atau underload.</div>
+      <span class="card-tag">Load Balance</span>
+    </div>
+    <div class="card" onclick="openModal('governor')">
+      <span class="card-icon">⚙️</span>
+      <div class="card-title">Governor</div>
+      <div class="card-eng">Speed Governor (Frequency Regulator)</div>
+      <div class="card-desc">Sistem yang mengontrol kecepatan putaran diesel engine agar frekuensi listrik yang dihasilkan tetap stabil pada 60 Hz.</div>
+      <span class="card-tag">Frequency Control</span>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- MSB -->
+<div class="section-wrapper" id="msb">
+<section>
+  <div class="section-header">
+    <span class="section-tag">// SECTION 03</span>
+    <h2 class="section-title">Main Switch Board <span>(MSB)</span></h2>
+    <p class="section-desc">Panel distribusi utama yang menerima daya dari generator dan mendistribusikannya ke seluruh sistem kelistrikan kapal.</p>
+  </div>
+  <div class="two-col">
+    <div>
+      <div class="highlight-box">
+        <h4>Fungsi Utama MSB</h4>
+        <p>MSB (Main Switch Board) adalah pusat kendali distribusi listrik di kapal. Semua generator terhubung ke MSB melalui circuit breaker, dan dari MSB daya didistribusikan ke sub-panel dan MCC di seluruh kapal.</p>
+      </div>
+      <div class="cards-grid" style="grid-template-columns:1fr">
+        <div class="card" onclick="openModal('busbar-detail')">
+          <span class="card-icon">〰️</span>
+          <div class="card-title">Busbar</div>
+          <div class="card-eng">Main Busbar (Copper Conductor Rail)</div>
+          <div class="card-desc">Konduktor tembaga berbentuk rel yang menghubungkan semua circuit breaker generator dan beban di dalam MSB.</div>
+          <span class="card-tag">Main Conductor</span>
+        </div>
+        <div class="card" onclick="openModal('acb-detail')">
+          <span class="card-icon">🔒</span>
+          <div class="card-title">ACB & MCCB</div>
+          <div class="card-eng">Air Circuit Breaker / Molded Case Circuit Breaker</div>
+          <div class="card-desc">Pemutus daya otomatis yang melindungi rangkaian dari arus lebih dan hubung singkat.</div>
+          <span class="card-tag">Protection Device</span>
+        </div>
+        <div class="card" onclick="openModal('relay-detail')">
+          <span class="card-icon">🛡️</span>
+          <div class="card-title">Protection Relay</div>
+          <div class="card-eng">Overcurrent / Earth Fault / Reverse Power Relay</div>
+          <div class="card-desc">Relay proteksi elektronik yang mendeteksi kondisi abnormal dan memberikan sinyal trip ke circuit breaker.</div>
+          <span class="card-tag">Protection</span>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div style="background:var(--navy3);border:1px solid var(--border);border-radius:12px;padding:24px">
+        <div style="font-family:'Orbitron',monospace;font-size:0.85rem;color:var(--cyan);margin-bottom:20px;letter-spacing:1px">MSB SINGLE LINE DIAGRAM</div>
+        <div style="font-family:'Share Tech Mono',monospace;font-size:0.8rem;line-height:2.2;color:var(--text)">
+          <div style="color:var(--gold)">┌─ DG1 [ACB] ─┐</div>
+          <div style="color:var(--gold)">├─ DG2 [ACB] ─┤</div>
+          <div style="color:var(--gold)">└─ DG3 [ACB] ─┘</div>
+          <div style="text-align:center;color:var(--cyan)">│</div>
+          <div style="text-align:center;background:rgba(0,212,255,0.1);border:1px solid var(--cyan);border-radius:4px;padding:6px;color:var(--cyan)">═══ MAIN BUSBAR 440V/60Hz ═══</div>
+          <div style="text-align:center;color:var(--cyan)">│</div>
+          <div>├─ [MCCB] → Emergency Busbar</div>
+          <div>├─ [MCCB] → MCC Pump</div>
+          <div>├─ [MCCB] → MCC HVAC</div>
+          <div>├─ [MCCB] → Lighting Panel 220V</div>
+          <div>└─ [MCCB] → Transformer 440/220V</div>
+        </div>
+      </div>
+      <div class="volt-scale" style="margin-top:20px">
+        <div class="volt-item">
+          <div class="volt-bar" style="width:180px;background:linear-gradient(90deg,var(--red),var(--orange))"></div>
+          <div class="volt-label">440V → Main Distribution</div>
+        </div>
+        <div class="volt-item">
+          <div class="volt-bar" style="width:120px;background:linear-gradient(90deg,var(--orange),var(--gold))"></div>
+          <div class="volt-label">220V → Lighting / Socket</div>
+        </div>
+        <div class="volt-item">
+          <div class="volt-bar" style="width:60px;background:linear-gradient(90deg,var(--cyan),var(--cyan3))"></div>
+          <div class="volt-label">24V DC → Control Panel</div>
+        </div>
+        <div class="volt-item">
+          <div class="volt-bar" style="width:40px;background:linear-gradient(90deg,var(--green),var(--cyan3))"></div>
+          <div class="volt-label">12V DC → Instrument</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- DISTRIBUTION -->
+<div class="section-wrapper" id="distribution">
+<section>
+  <div class="section-header">
+    <span class="section-tag">// SECTION 04</span>
+    <h2 class="section-title">Distribution <span>System</span></h2>
+    <p class="section-desc">Sistem distribusi daya dari MSB ke seluruh beban kapal melalui MCC, sub-panel, dan feeder cable.</p>
+  </div>
+  <table class="tech-table">
+    <thead>
+      <tr>
+        <th>Komponen</th>
+        <th>Tegangan</th>
+        <th>Fungsi di Kapal</th>
+        <th>Kategori Beban</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>MCC (Motor Control Center)</td>
+        <td>440V AC</td>
+        <td>Kendali dan distribusi ke motor-motor pompa, fan, winch</td>
+        <td style="color:var(--red)">Essential</td>
+      </tr>
+      <tr>
+        <td>Lighting Panel</td>
+        <td>220V AC</td>
+        <td>Penerangan akomodasi, engine room, dek luar</td>
+        <td style="color:var(--orange)">Non-Essential</td>
+      </tr>
+      <tr>
+        <td>Emergency Panel</td>
+        <td>440V / 220V</td>
+        <td>Beban darurat: bilge pump, fire pump, emergency lighting</td>
+        <td style="color:var(--red)">Essential</td>
+      </tr>
+      <tr>
+        <td>Navigation Panel</td>
+        <td>24V DC / 220V</td>
+        <td>Peralatan navigasi: radar, GMDSS, GPS, AIS</td>
+        <td style="color:var(--red)">Essential</td>
+      </tr>
+      <tr>
+        <td>HVAC Panel</td>
+        <td>440V AC</td>
+        <td>Sistem pendingin udara akomodasi dan cargo hold</td>
+        <td style="color:var(--orange)">Non-Essential</td>
+      </tr>
+      <tr>
+        <td>Cargo Gear Panel</td>
+        <td>440V AC</td>
+        <td>Crane, hatch cover, conveyor belt untuk operasi muat-bongkar</td>
+        <td style="color:var(--orange)">Non-Essential</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="two-col" style="margin-top:24px">
+    <div class="highlight-box gold">
+      <h4>Essential Load</h4>
+      <p>Beban yang harus tetap beroperasi dalam kondisi darurat, disuplai dari emergency busbar atau emergency generator. Contoh: bilge pump, fire pump, steering gear, navigation lights.</p>
+    </div>
+    <div class="highlight-box">
+      <h4>Non-Essential Load</h4>
+      <p>Beban yang dapat dimatikan saat kondisi darurat untuk menghemat daya. Contoh: HVAC akomodasi, galley equipment, entertainment system, cargo gear.</p>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- AC 3 PHASE -->
+<div class="section-wrapper" id="ac3phase">
+<section>
+  <div class="section-header">
+    <span class="section-tag">// SECTION 05</span>
+    <h2 class="section-title">AC 3 Phase <span>System</span></h2>
+    <p class="section-desc">Sistem arus bolak-balik tiga fase yang digunakan sebagai sistem distribusi tenaga utama di kapal.</p>
+  </div>
+  <div class="two-col">
+    <div>
+      <div class="highlight-box">
+        <h4>Prinsip Dasar AC 3 Phase</h4>
+        <p>AC 3 Phase (Arus Bolak-balik Tiga Fase) menggunakan tiga gelombang sinusoidal yang bergeser 120° satu sama lain. Sistem ini lebih efisien untuk transmisi daya besar dan menjadi pilihan utama pada kapal modern.</p>
+      </div>
+      <div class="spec-grid">
+        <div class="spec-item">
+          <div class="spec-key">Line Voltage (VL)</div>
+          <div class="spec-val">440 VAC</div>
+          <div class="spec-note">Tegangan antar fase (R-S-T)</div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-key">Phase Voltage (Vφ)</div>
+          <div class="spec-val">254 VAC</div>
+          <div class="spec-note">VL / √3 = 440/1.732</div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-key">Frequency</div>
+          <div class="spec-val">60 Hz</div>
+          <div class="spec-note">Siklus per detik</div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-key">Phase Shift</div>
+          <div class="spec-val">120°</div>
+          <div class="spec-note">Selisih sudut antar fase</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div style="background:var(--navy3);border:1px solid var(--border);border-radius:12px;padding:24px">
+        <div style="font-family:'Orbitron',monospace;font-size:0.82rem;color:var(--cyan);margin-bottom:16px">PENGGUNAAN DI KAPAL</div>
+        <table class="tech-table">
+          <tr><th>Beban</th><th>Daya</th></tr>
+          <tr><td>Ballast Pump Motor</td><td>132 kW</td></tr>
+          <tr><td>Bow Thruster</td><td>500 kW</td></tr>
+          <tr><td>HVAC Compressor</td><td>75 kW</td></tr>
+          <tr><td>Cargo Hold Fan</td><td>22 kW</td></tr>
+          <tr><td>Windlass / Anchor</td><td>55 kW</td></tr>
+          <tr><td>Mooring Winch</td><td>37 kW</td></tr>
+        </table>
+      </div>
+      <div class="power-line-container" style="margin-top:16px">
+        <div class="power-line-label">Phase R (Merah) → 440V</div>
+        <div class="power-line-anim" style="background:linear-gradient(90deg,transparent,var(--red),transparent)"></div>
+      </div>
+      <div class="power-line-container">
+        <div class="power-line-label">Phase S (Kuning) → 440V</div>
+        <div class="power-line-anim" style="background:linear-gradient(90deg,transparent,var(--gold),transparent);animation-delay:0.33s"></div>
+      </div>
+      <div class="power-line-container">
+        <div class="power-line-label">Phase T (Biru) → 440V</div>
+        <div class="power-line-anim" style="background:linear-gradient(90deg,transparent,var(--cyan),transparent);animation-delay:0.66s"></div>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- AC 1 PHASE -->
+<div class="section-wrapper" id="ac1phase">
+<section>
+  <div class="section-header">
+    <span class="section-tag">// SECTION 06</span>
+    <h2 class="section-title">AC 1 Phase <span>System</span></h2>
+    <p class="section-desc">Sistem arus bolak-balik satu fase untuk keperluan penerangan, peralatan akomodasi, dan beban ringan di kapal.</p>
+  </div>
+  <div class="cards-grid">
+    <div class="card">
+      <span class="card-icon">💡</span>
+      <div class="card-title">Lighting System</div>
+      <div class="card-eng">Onboard Lighting (Fluorescent, LED, Incandescent)</div>
+      <div class="card-desc">Sistem penerangan kapal menggunakan AC 1 Phase 220V yang disuplai dari transformator step-down 440/220V di MSB atau dari lighting panel di setiap dek.</div>
+      <span class="card-tag">220V AC</span>
+    </div>
+    <div class="card">
+      <span class="card-icon">🔌</span>
+      <div class="card-title">Power Socket</div>
+      <div class="card-eng">Single Phase Power Outlet (Socket/Receptacle)</div>
+      <div class="card-desc">Stop kontak 220V AC 1 Phase untuk peralatan kecil seperti power tool, laptop, charger, dan peralatan dapur di galley.</div>
+      <span class="card-tag">220V AC</span>
+    </div>
+    <div class="card">
+      <span class="card-icon">🧭</span>
+      <div class="card-title">Navigation Instruments</div>
+      <div class="card-eng">Radar, GMDSS, GPS, AIS, VHF Radio</div>
+      <div class="card-desc">Peralatan navigasi di bridge umumnya menggunakan 220V AC 1 Phase atau 24V DC yang disuplai dari UPS untuk menjamin ketersediaan daya terus menerus.</div>
+      <span class="card-tag">220V / 24V</span>
+    </div>
+    <div class="card">
+      <span class="card-icon">🍳</span>
+      <div class="card-title">Galley Equipment</div>
+      <div class="card-eng">Electric Stove, Oven, Microwave, Water Heater</div>
+      <div class="card-desc">Peralatan dapur kapal menggunakan 220V AC 1 Phase. Galley adalah salah satu beban terbesar di jaringan 1 phase karena konsumsi daya tinggi dari elemen pemanas.</div>
+      <span class="card-tag">220V AC</span>
+    </div>
+  </div>
+  <div class="highlight-box" style="margin-top:24px">
+    <h4>Perbedaan AC 3 Phase vs AC 1 Phase di Kapal</h4>
+    <p><strong style="color:var(--cyan)">AC 3 Phase (440V):</strong> Digunakan untuk beban berat seperti motor pompa, compressor, windlass, bow thruster. Lebih efisien untuk daya besar. &nbsp;|&nbsp; <strong style="color:var(--gold)">AC 1 Phase (220V):</strong> Digunakan untuk penerangan, stop kontak umum, peralatan elektronik, dan beban ringan di akomodasi dan navigasi.</p>
+  </div>
+</section>
+</div>
+
+<!-- AC TO DC -->
+<div class="section-wrapper" id="acdc">
+<section>
+  <div class="section-header">
+    <span class="section-tag">// SECTION 07</span>
+    <h2 class="section-title">AC to DC <span>Conversion</span></h2>
+    <p class="section-desc">Proses konversi arus bolak-balik (AC) menjadi arus searah (DC) untuk keperluan kontrol, navigasi, dan sistem baterai kapal.</p>
+  </div>
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('with-trans', this)">WITH Transformer</button>
+    <button class="tab-btn" onclick="switchTab('without-trans', this)">WITHOUT Transformer</button>
+  </div>
+  <div id="with-trans" class="tab-content active">
+    <div class="highlight-box gold">
+      <h4>Metode 1: AC → Transformer → Rectifier → DC</h4>
+      <p>Metode paling umum di kapal. Transformator digunakan untuk menurunkan tegangan AC sebelum dikonversi ke DC oleh rectifier. Memberikan isolasi galvanik dan keamanan yang lebih baik.</p>
+    </div>
+    <div class="conv-diagram">
+      <div class="conv-box">
+        <div class="conv-label">AC INPUT</div>
+        <div class="conv-sub">440V / 220V<br>60Hz</div>
+      </div>
+      <div class="conv-arrow">→</div>
+      <div class="conv-box highlight">
+        <div class="conv-label">TRANSFORMER</div>
+        <div class="conv-sub">Step-down<br>440→24V AC</div>
+      </div>
+      <div class="conv-arrow">→</div>
+      <div class="conv-box highlight">
+        <div class="conv-label">RECTIFIER</div>
+        <div class="conv-sub">Bridge Diode<br>Full-wave</div>
+      </div>
+      <div class="conv-arrow">→</div>
+      <div class="conv-box highlight">
+        <div class="conv-label">FILTER</div>
+        <div class="conv-sub">Capacitor<br>Smoothing</div>
+      </div>
+      <div class="conv-arrow">→</div>
+      <div class="conv-box dc-box">
+        <div class="conv-label" style="color:var(--green)">DC OUTPUT</div>
+        <div class="conv-sub">24V / 110V DC<br>Stable</div>
+      </div>
+    </div>
+    <div class="spec-grid">
+      <div class="spec-item">
+        <div class="spec-key">Keunggulan</div>
+        <div class="spec-val">Isolasi Galvanik</div>
+        <div class="spec-note">Aman dari gangguan tegangan tinggi</div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-key">Efisiensi</div>
+        <div class="spec-val">85–92%</div>
+        <div class="spec-note">Tergantung kualitas transformer</div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-key">Aplikasi di Kapal</div>
+        <div class="spec-val">Battery Charger, UPS</div>
+        <div class="spec-note">24V DC panel kontrol</div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-key">Standar</div>
+        <div class="spec-val">IEC 60092</div>
+        <div class="spec-note">Electrical installations in ships</div>
+      </div>
+    </div>
+  </div>
+  <div id="without-trans" class="tab-content">
+    <div class="highlight-box">
+      <h4>Metode 2: AC → Rectifier → DC (Tanpa Transformer)</h4>
+      <p>Metode langsung tanpa transformator menggunakan rectifier tegangan tinggi. Lebih kompak dan ringan namun tidak memiliki isolasi galvanik. Digunakan pada VFD (Variable Frequency Drive) dan sistem modern.</p>
+    </div>
+    <div class="conv-diagram">
+      <div class="conv-box">
+        <div class="conv-label">AC INPUT</div>
+        <div class="conv-sub">440V AC<br>3 Phase</div>
+      </div>
+      <div class="conv-arrow">→</div>
+      <div class="conv-box highlight">
+        <div class="conv-label">RECTIFIER</div>
+        <div class="conv-sub">SCR / Thyristor<br>Controlled</div>
+      </div>
+      <div class="conv-arrow">→</div>
+      <div class="conv-box highlight">
+        <div class="conv-label">DC BUS</div>
+        <div class="conv-sub">High Voltage<br>DC Link</div>
+      </div>
+      <div class="conv-arrow">→</div>
+      <div class="conv-box dc-box">
+        <div class="conv-label" style="color:var(--green)">DC OUTPUT</div>
+        <div class="conv-sub">~620V DC<br>(VFD Link)</div>
+      </div>
+    </div>
+    <div class="cards-grid">
+      <div class="card">
+        <span class="card-icon">🔷</span>
+        <div class="card-title">Diode Rectifier</div>
+        <div class="card-eng">Uncontrolled Rectifier (Bridge Diode)</div>
+        <div class="card-desc">Rectifier yang menggunakan dioda untuk mengkonversi AC ke DC secara pasif. Outputnya tidak dapat dikontrol. Sederhana dan andal untuk aplikasi non-variabel.</div>
+        <span class="card-tag">Uncontrolled</span>
+      </div>
+      <div class="card">
+        <span class="card-icon">🔶</span>
+        <div class="card-title">SCR Thyristor</div>
+        <div class="card-eng">Silicon Controlled Rectifier (Thyristor)</div>
+        <div class="card-desc">Rectifier terkontrol yang memungkinkan pengaturan tegangan output DC dengan mengubah sudut penyalaan (firing angle). Digunakan di battery charger dan motor drive.</div>
+        <span class="card-tag">Controlled</span>
+      </div>
+      <div class="card">
+        <span class="card-icon">⚡</span>
+        <div class="card-title">VFD Rectifier</div>
+        <div class="card-eng">Variable Frequency Drive Front-End Rectifier</div>
+        <div class="card-desc">Bagian rectifier dari VFD yang mengkonversi AC 440V menjadi DC ~620V sebagai intermediate stage sebelum diinversi kembali ke AC dengan frekuensi variabel.</div>
+        <span class="card-tag">VFD Application</span>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- TRANSFORMER -->
+<div class="section-wrapper" id="transformer">
+<section>
+  <div class="section-header">
+    <span class="section-tag">// SECTION 08</span>
+    <h2 class="section-title">Transformer <span>System</span></h2>
+    <p class="section-desc">Transformator digunakan untuk mengubah level tegangan AC sesuai kebutuhan distribusi dan konversi daya di kapal.</p>
+  </div>
+  <div class="cards-grid">
+    <div class="card" onclick="openModal('trans-stepdown')">
+      <span class="card-icon">⬇️</span>
+      <div class="card-title">Step-Down Transformer</div>
+      <div class="card-eng">Step-Down Transformer (440V → 220V)</div>
+      <div class="card-desc">Menurunkan tegangan dari 440V ke 220V untuk sistem penerangan dan peralatan 1 phase. Paling umum digunakan di kapal.</div>
+      <span class="card-tag">440→220V</span>
+    </div>
+    <div class="card" onclick="openModal('trans-iso')">
+      <span class="card-icon">🛡️</span>
+      <div class="card-title">Isolation Transformer</div>
+      <div class="card-eng">Isolation Transformer (Galvanic Isolator)</div>
+      <div class="card-desc">Memberikan isolasi galvanik antara dua rangkaian listrik. Sangat penting untuk keselamatan dan mencegah korosi elektrolitik pada lambung kapal.</div>
+      <span class="card-tag">Safety / Isolation</span>
+    </div>
+    <div class="card" onclick="openModal('trans-battery')">
+      <span class="card-icon">🔋</span>
+      <div class="card-title">Battery Charger Transformer</div>
+      <div class="card-eng">Charging Transformer (220V AC → 24V DC)</div>
+      <div class="card-desc">Transformator khusus untuk battery charger, menurunkan tegangan AC sebelum disearahkan oleh rectifier untuk pengisian baterai panel kontrol dan UPS.</div>
+      <span class="card-tag">24V DC Output</span>
+    </div>
+    <div class="card" onclick="openModal('trans-shore')">
+      <span class="card-icon">⚓</span>
+      <div class="card-title">Shore Power Transformer</div>
+      <div class="card-eng">Shore Connection Transformer (Frequency Converter)</div>
+      <div class="card-desc">Memungkinkan kapal menggunakan listrik pelabuhan (shore power) yang mungkin berbeda tegangan atau frekuensinya dengan sistem kapal.</div>
+      <span class="card-tag">Shore Power</span>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- PROTECTION -->
+<div class="section-wrapper" id="protection">
+<section>
+  <div class="section-header">
+    <span class="section-tag">// SECTION 10</span>
+    <h2 class="section-title">Protection <span>System</span></h2>
+    <p class="section-desc">Sistem proteksi mencegah kerusakan peralatan dan kecelakaan akibat kondisi operasi abnormal pada sistem kelistrikan kapal.</p>
+  </div>
+  <div class="prot-grid">
+    <div class="prot-card danger">
+      <div class="prot-title">⚠️ Overload Protection</div>
+      <div class="prot-desc">Melindungi motor dan kabel dari arus berlebih saat beban melebihi kapasitas nominal. Menggunakan thermal overload relay atau MCCB dengan setting thermal. Trip pada 125% FLA selama ±5 menit.</div>
+    </div>
+    <div class="prot-card danger">
+      <div class="prot-title">⚡ Short Circuit Protection</div>
+      <div class="prot-desc">Mendeteksi dan memutus arus hubung singkat yang sangat besar dalam waktu millisecond. ACB dan MCCB dengan magnetic trip bekerja sangat cepat untuk melindungi instalasi dari kerusakan termal.</div>
+    </div>
+    <div class="prot-card warn">
+      <div class="prot-title">🌍 Earth Fault Protection</div>
+      <div class="prot-desc">Sistem kapal biasanya IT system (Insulation Monitoring) – tidak membumi. Earth fault relay mendeteksi kebocoran arus ke badan kapal. Memberikan alarm pada first fault dan trip pada second fault.</div>
+    </div>
+    <div class="prot-card warn">
+      <div class="prot-title">🔄 Reverse Power Protection</div>
+      <div class="prot-desc">Mencegah generator beroperasi sebagai motor jika engine diesel mati saat paralel. Reverse power relay mendeteksi aliran daya aktif negatif dan mem-trip ACB generator.</div>
+    </div>
+    <div class="prot-card info">
+      <div class="prot-title">📊 Under/Over Voltage Protection</div>
+      <div class="prot-desc">Melindungi peralatan sensitif dari tegangan di luar batas normal (±10% dari nominal 440V). Under voltage relay dan over voltage relay bekerja secara otomatis.</div>
+    </div>
+    <div class="prot-card info">
+      <div class="prot-title">🔁 Under/Over Frequency Protection</div>
+      <div class="prot-desc">Menjaga frekuensi sistem dalam batas ±3Hz dari nominal 60Hz. Frekuensi turun → tambah load governor; frekuensi naik → kurangi beban atau naikkan governor setting.</div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- MOTOR & STARTER -->
+<div class="section-wrapper" id="motor">
+<section>
+  <div class="section-header">
+    <span class="section-tag">// SECTION 11</span>
+    <h2 class="section-title">Motor & <span>Starter System</span></h2>
+    <p class="section-desc">Sistem starter motor yang digunakan untuk mengurangi arus starting dan melindungi jaringan listrik kapal dari voltage dip.</p>
+  </div>
+  <div class="motor-grid">
+    <div class="motor-card">
+      <div class="motor-type">DOL Starter</div>
+      <div style="font-size:0.72rem;color:var(--gold);margin-bottom:10px;font-family:'Share Tech Mono',monospace">Direct On-Line Starter</div>
+      <div class="motor-desc">Motor langsung dihubungkan ke jaringan 440V. Arus starting 6–8× FLA. Hanya untuk motor kecil hingga 7.5 kW di kapal untuk menghindari voltage dip besar.</div>
+      <span class="motor-badge cyan">≤ 7.5 kW</span>
+    </div>
+    <div class="motor-card">
+      <div class="motor-type">Star-Delta Starter</div>
+      <div style="font-size:0.72rem;color:var(--gold);margin-bottom:10px;font-family:'Share Tech Mono',monospace">Y-Δ (Wye-Delta) Starter</div>
+      <div class="motor-desc">Motor distart dalam konfigurasi bintang (Y) lalu pindah ke delta (Δ) saat kecepatan normal. Mengurangi arus starting hingga 1/3. Umum untuk pompa 15–75 kW.</div>
+      <span class="motor-badge green">15 – 75 kW</span>
+    </div>
+    <div class="motor-card">
+      <div class="motor-type">Soft Starter</div>
+      <div style="font-size:0.72rem;color:var(--gold);margin-bottom:10px;font-family:'Share Tech Mono',monospace">Electronic Soft Starter (SCR-based)</div>
+      <div class="motor-desc">Menggunakan thyristor (SCR) untuk menaikkan tegangan secara bertahap saat starting. Sangat halus, mengurangi water hammer pada pompa. Programmable ramp-up time.</div>
+      <span class="motor-badge gold">7.5 – 200 kW</span>
+    </div>
+    <div class="motor-card">
+      <div class="motor-type">VFD</div>
+      <div style="font-size:0.72rem;color:var(--gold);margin-bottom:10px;font-family:'Share Tech Mono',monospace">Variable Frequency Drive (Inverter)</div>
+      <div class="motor-desc">Mengontrol kecepatan motor dengan mengubah frekuensi dan tegangan. Starting arus sangat rendah. Hemat energi hingga 50%. Digunakan pada bow thruster, HVAC compressor, ballast pump.</div>
+      <span class="motor-badge purple">Semua Kapasitas</span>
+    </div>
+  </div>
+  <div class="highlight-box" style="margin-top:24px">
+    <h4>Perbandingan Arus Starting</h4>
+    <p>
+      <strong style="color:var(--red)">DOL:</strong> 600–800% FLA &nbsp;|&nbsp;
+      <strong style="color:var(--orange)">Star-Delta:</strong> 200–250% FLA &nbsp;|&nbsp;
+      <strong style="color:var(--gold)">Soft Starter:</strong> 150–350% FLA (dapat diatur) &nbsp;|&nbsp;
+      <strong style="color:var(--cyan)">VFD:</strong> 100–150% FLA (paling efisien)
+    </p>
+  </div>
+</section>
+</div>
+
+<!-- DC SYSTEM -->
+<div class="section-wrapper" id="dcsystem">
+<section>
+  <div class="section-header">
+    <span class="section-tag">// SECTION 12</span>
+    <h2 class="section-title">DC System & <span>Battery</span></h2>
+    <p class="section-desc">Sistem arus searah (DC) untuk panel kontrol, navigasi, emergency, dan UPS yang menjamin ketersediaan daya pada kondisi kritis.</p>
+  </div>
+  <div class="cards-grid">
+    <div class="card" onclick="openModal('battery-bank')">
+      <span class="card-icon">🔋</span>
+      <div class="card-title">Battery Bank</div>
+      <div class="card-eng">Lead-Acid / VRLA Battery Bank</div>
+      <div class="card-desc">Rangkaian baterai yang memberikan sumber DC cadangan. Harus mampu menyuplai beban emergency selama minimum 30 menit (SOLAS requirement) atau 3 jam untuk navigasi (GMDSS).</div>
+      <span class="card-tag">24V / 110V DC</span>
+    </div>
+    <div class="card" onclick="openModal('charger-detail')">
+      <span class="card-icon">⚡</span>
+      <div class="card-title">Battery Charger</div>
+      <div class="card-eng">Automatic Battery Charger (Float / Boost Charging)</div>
+      <div class="card-desc">Mengisi baterai secara otomatis menggunakan mode float charging (maintain) atau boost charging (pengisian cepat). Dilengkapi proteksi overcharge dan temperature compensation.</div>
+      <span class="card-tag">Auto Charging</span>
+    </div>
+    <div class="card" onclick="openModal('ups-detail')">
+      <span class="card-icon">🛡️</span>
+      <div class="card-title">UPS</div>
+      <div class="card-eng">Uninterruptible Power Supply</div>
+      <div class="card-desc">Menyediakan daya tanpa gangguan saat terjadi blackout atau pemindahan sumber daya. Kritis untuk peralatan navigasi (GMDSS, ECDIS, radar), IAS/SCADA, dan sistem alarm kapal.</div>
+      <span class="card-tag">No-Break Power</span>
+    </div>
+    <div class="card">
+      <span class="card-icon">🚨</span>
+      <div class="card-title">Emergency Lighting</div>
+      <div class="card-eng">Emergency Lighting System (DC Powered)</div>
+      <div class="card-desc">Penerangan darurat yang beroperasi dari battery bank saat main power gagal. Mencakup escape route, muster station, dan lifeboat embarkation area. Wajib per SOLAS Chapter II-1.</div>
+      <span class="card-tag">SOLAS Required</span>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- GLOSSARY -->
+<div class="section-wrapper" id="glossary">
+<section>
+  <div class="section-header">
+    <span class="section-tag">// SECTION 13</span>
+    <h2 class="section-title">Technical <span>Glossary</span></h2>
+    <p class="section-desc">Kamus istilah teknik kelistrikan kapal dalam format English Term → penjelasan Bahasa Indonesia.</p>
+  </div>
+  <input type="text" class="gloss-search" placeholder="🔍 Cari istilah teknik... (contoh: AVR, Rectifier, Busbar)" id="glossSearch" oninput="filterGlossary()">
+  <div class="glossary-grid" id="glossaryGrid">
+  </div>
+</section>
+</div>
+
+<!-- REFERENCES -->
+<div class="section-wrapper" id="references">
+<section>
+  <div class="section-header">
+    <span class="section-tag">// SECTION 14</span>
+    <h2 class="section-title">Standards & <span>References</span></h2>
+    <p class="section-desc">Standar internasional yang menjadi acuan dalam sistem kelistrikan kapal.</p>
+  </div>
+  <div class="ref-grid">
+    <a href="https://www.iec.ch/homepage" target="_blank" class="ref-card">
+      <span class="ref-logo">⚡</span>
+      <div class="ref-name">IEC</div>
+      <div class="ref-desc">IEC 60092 – Electrical Installations in Ships</div>
+    </a>
+    <a href="https://www.ieee.org" target="_blank" class="ref-card">
+      <span class="ref-logo">📐</span>
+      <div class="ref-name">IEEE</div>
+      <div class="ref-desc">IEEE 45 – Marine Electrical Installations</div>
+    </a>
+    <a href="https://www.imo.org" target="_blank" class="ref-card">
+      <span class="ref-logo">🌊</span>
+      <div class="ref-name">IMO</div>
+      <div class="ref-desc">SOLAS – Safety of Life at Sea</div>
+    </a>
+    <a href="https://www.dnv.com" target="_blank" class="ref-card">
+      <span class="ref-logo">🏛️</span>
+      <div class="ref-name">DNV</div>
+      <div class="ref-desc">Rules for Classification of Ships</div>
+    </a>
+    <a href="https://www.lr.org" target="_blank" class="ref-card">
+      <span class="ref-logo">🦁</span>
+      <div class="ref-name">Lloyd's Register</div>
+      <div class="ref-desc">Rules and Regulations for Ships</div>
+    </a>
+    <a href="https://www.eagle.org" target="_blank" class="ref-card">
+      <span class="ref-logo">🦅</span>
+      <div class="ref-name">ABS</div>
+      <div class="ref-desc">American Bureau of Shipping Rules</div>
+    </a>
+  </div>
+</section>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">⚡ Marine Electrical System – Bulk Carrier 50,000 DWT</div>
+  <div class="footer-credit">Developed by <span>Rafael Sukirno, CE</span> · POLTEKPEL Surabaya & Universitas Hang Tuah</div>
+  <div class="footer-copy">© 2024 Rafael Sukirno, CE · MV Nusantara Jaya Reference Vessel · For Educational Purposes</div>
+</footer>
+
+<!-- BACK TO TOP -->
+<button id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModalOutside(event)">
+  <div class="modal" id="modalContent"></div>
+</div>
+
+<script>
+// NAVBAR ACTIVE
+const navLinks=document.querySelectorAll('.nav-links a');
+const sections=[...document.querySelectorAll('section[id]')];
+window.addEventListener('scroll',()=>{
+  let cur='';
+  sections.forEach(s=>{if(window.scrollY>=s.offsetTop-120)cur=s.id});
+  navLinks.forEach(a=>{
+    a.classList.remove('active');
+    if(a.getAttribute('href')==='#'+cur||a.getAttribute('href')==='#'+cur+'-wrapper')a.classList.add('active');
+  });
+  const bt=document.getElementById('backTop');
+  if(window.scrollY>500)bt.classList.add('visible');
+  else bt.classList.remove('visible');
+});
+
+// TABS
+function switchTab(id,btn){
+  document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// MODAL DATA
+const modals={
+  diesel:{
+    tag:'Prime Mover',
+    title:'Diesel Engine',
+    eng:'Internal Combustion Engine – 4-Stroke Diesel',
+    desc:'Diesel Engine adalah penggerak utama (prime mover) pada sistem pembangkit listrik kapal. Mesin diesel mengubah energi kimia dari bahan bakar menjadi energi mekanik berupa putaran poros (crankshaft), yang kemudian menggerakkan generator untuk menghasilkan listrik.',
+    fungsi:'Sebagai sumber tenaga mekanik untuk memutar rotor generator. Kecepatan putaran diatur oleh governor agar frekuensi listrik yang dihasilkan tetap 60 Hz.',
+    contoh:'Pada MV Nusantara Jaya, tiga unit diesel generator masing-masing berkapasitas 1.500 kW beroperasi untuk menyuplai kebutuhan listrik kapal saat berlayar.',
+    diagram:'Fuel → Combustion → Crankshaft → Coupling\n→ Generator Rotor → EMF → 440V / 60Hz',
+    specs:[{k:'Engine Type',v:'4-Stroke Turbocharged'},{k:'Speed (RPM)',v:'900 RPM'},{k:'Fuel',v:'HFO / MDO'},{k:'Coupling',v:'Flexible Coupling'}]
+  },
+  generator:{
+    tag:'Power Generation',
+    title:'Generator (Alternator)',
+    eng:'Synchronous AC Generator – 440V, 60Hz, 3 Phase',
+    desc:'Generator atau Alternator adalah mesin yang mengubah energi mekanik dari diesel engine menjadi energi listrik melalui prinsip elektromagnetik induksi. Rotor yang berputar dalam medan magnet menghasilkan EMF (Electromotive Force) yang mendorong arus listrik pada belitan stator.',
+    fungsi:'Menghasilkan tegangan AC 3 Phase 440V pada frekuensi 60 Hz. Tegangan diatur oleh AVR (Automatic Voltage Regulator). Dapat dioperasikan paralel dengan generator lain melalui proses sinkronisasi.',
+    contoh:'Saat kapal berlayar dalam kondisi normal, dua generator beroperasi paralel berbagi beban. Generator ketiga berdiri siaga (standby) sebagai cadangan.',
+    diagram:'Rotor (Excitation) → Magnetic Field\n→ Stator Winding → EMF Induction\n→ Terminal Output: 440V / 60Hz / 3φ',
+    specs:[{k:'Output Voltage',v:'440V AC'},{k:'Frequency',v:'60 Hz'},{k:'Phase',v:'3 Phase'},{k:'Power Factor',v:'0.8 Lagging'}]
+  },
+  avr:{
+    tag:'Voltage Control',
+    title:'AVR',
+    eng:'Automatic Voltage Regulator',
+    desc:'AVR (Automatic Voltage Regulator) adalah sistem kontrol elektronik yang menjaga tegangan output generator tetap stabil pada nilai nominal 440V meskipun beban berubah-ubah. AVR bekerja dengan mengatur arus eksitasi pada rotor generator.',
+    fungsi:'Mendeteksi perubahan tegangan output, lalu menyesuaikan arus eksitasi untuk mempertahankan tegangan pada set point. Respon waktu sangat cepat (dalam millisecond).',
+    contoh:'Saat beban besar seperti bow thruster dihidupkan, tegangan turun sesaat. AVR langsung menambah arus eksitasi sehingga tegangan kembali ke 440V dalam waktu <0.5 detik.',
+    diagram:'Voltage Sensing → Error Detector → PID Controller\n→ Exciter Control → Field Current\n→ Generator Output Voltage: 440V ± 1%',
+    specs:[{k:'Regulation',v:'± 1% steady state'},{k:'Response Time',v:'< 500ms'},{k:'Input',v:'PMG atau CT/PT'},{k:'Output',v:'Excitation Current'}]
+  },
+  msb:{
+    tag:'Power Distribution',
+    title:'MSB',
+    eng:'Main Switch Board (Main Distribution Panel)',
+    desc:'MSB (Main Switch Board) adalah panel distribusi listrik utama kapal. Semua generator terhubung ke MSB melalui ACB (Air Circuit Breaker), dan dari MSB daya didistribusikan ke seluruh sistem kelistrikan kapal melalui sub-panel dan MCC.',
+    fungsi:'Pusat kendali penerimaan daya dari generator, distribusi daya ke beban, proteksi sistem, sinkronisasi generator, dan monitoring kondisi listrik kapal secara keseluruhan.',
+    contoh:'Di MSB terdapat panel sinkronisasi untuk menggabungkan dua generator secara paralel. Operator dapat memantau tegangan, arus, dan frekuensi semua generator dari MSB.',
+    diagram:'DG1─[ACB]─┐\nDG2─[ACB]─┤═══ BUSBAR 440V ═══┤─[MCCB]─ Loads\nDG3─[ACB]─┘',
+    specs:[{k:'Main Busbar',v:'440V, 3 Phase'},{k:'Protection',v:'ACB, MCCB, Relay'},{k:'Monitoring',v:'VM, AM, PM, FM'},{k:'Standard',v:'IEC 60092-302'}]
+  },
+  busbar:{
+    tag:'Main Conductor',
+    title:'Busbar',
+    eng:'Main Busbar (Copper Conductor Rail)',
+    desc:'Busbar adalah konduktor tembaga berbentuk rel (bar) yang berfungsi sebagai titik pengumpul dan distribusi daya di dalam MSB atau MCC. Semua circuit breaker generator dan beban terhubung ke busbar.',
+    fungsi:'Sebagai media konduktif bertegangan yang menghubungkan semua sumber daya dan beban dalam satu sistem. Busbar memungkinkan penambahan atau pengurangan beban secara fleksibel.',
+    contoh:'Busbar utama MSB pada MV Nusantara Jaya bertegangan 440V AC 3 Phase, mampu mengalirkan arus hingga 3.000A dari tiga generator yang beroperasi paralel.',
+    diagram:'[DG1]─┐\n[DG2]─┼══ BUSBAR ══┬── [Load 1]\n[DG3]─┘           ├── [Load 2]\n                  └── [Load 3]',
+    specs:[{k:'Material',v:'Copper (Cu)'},{k:'Voltage Rating',v:'440V AC'},{k:'Current Rating',v:'Sesuai kapasitas generator'},{k:'Insulation',v:'Epoxy Coated / Air Insulated'}]
+  },
+  mcc:{
+    tag:'Motor Control',
+    title:'MCC',
+    eng:'Motor Control Center',
+    desc:'MCC (Motor Control Center) adalah panel distribusi dan kontrol yang berisi kumpulan starter motor, circuit breaker, dan kontrol untuk banyak motor listrik dalam satu unit yang terpusat.',
+    fungsi:'Memusatkan kontrol banyak motor pompa dan peralatan dalam satu lokasi untuk kemudahan operasi, pemeliharaan, dan proteksi. Mengurangi panjang kabel karena dekat dengan motor yang dikontrol.',
+    contoh:'MCC Pump Room di kapal berisi starter untuk bilge pump, ballast pump, fire pump, fuel oil pump, dan cooling water pump. Semua dapat dikontrol dari satu panel MCC.',
+    diagram:'MSB Busbar 440V\n    ↓\n[MCC Cabinet]\n├─[MCCB]─[Starter]─ Bilge Pump\n├─[MCCB]─[Starter]─ Ballast Pump\n└─[MCCB]─[Starter]─ Fire Pump',
+    specs:[{k:'Input Voltage',v:'440V AC, 3 Phase'},{k:'Starter Types',v:'DOL, Y-Δ, Soft, VFD'},{k:'Protection',v:'MCCB + Thermal Overload'},{k:'Location',v:'Engine Room / Pump Room'}]
+  },
+  load:{
+    tag:'Electrical Load',
+    title:'Electrical Load',
+    eng:'Shipboard Electrical Load (Motor, Lighting, Electronics)',
+    desc:'Semua peralatan yang mengkonsumsi energi listrik di kapal disebut load (beban). Beban kapal dibagi menjadi motor listrik (beban induktif), penerangan (beban resistif), dan elektronik (beban non-linear).',
+    fungsi:'Mengkonversi energi listrik menjadi energi mekanik (motor), cahaya (lampu), panas (pemanas), atau sinyal (elektronik) sesuai kebutuhan operasional kapal.',
+    contoh:'Ballast pump motor (132 kW) adalah beban terbesar saat ballasting. Bow thruster (500 kW) adalah beban puncak saat maneuvering di pelabuhan.',
+    diagram:'Busbar 440V\n├─ Motor Load (Inductive)\n├─ Lighting Load (Resistive)\n├─ Electronic Load (Non-linear)\n└─ Heating Load (Resistive)',
+    specs:[{k:'Motor Load',v:'440V, 3 Phase'},{k:'Lighting',v:'220V, 1 Phase'},{k:'Control',v:'24V DC'},{k:'Navigation',v:'220V / 24V DC'}]
+  },
+  'diesel-gen':{
+    tag:'Generator System',
+    title:'Diesel Generator Set',
+    eng:'Diesel Generator Set (DG Set) – Prime Power Unit',
+    desc:'Diesel Generator Set adalah kombinasi mesin diesel (prime mover) dan generator (alternator) yang dikopel bersama untuk menghasilkan listrik. Ini adalah sumber tenaga utama pada kapal yang tidak memiliki turbin uap atau sistem lain.',
+    fungsi:'Menyediakan seluruh kebutuhan listrik kapal saat beroperasi. Kapal dengan DWT besar umumnya memiliki 3–4 unit DG Set yang dapat beroperasi secara paralel untuk load sharing.',
+    contoh:'MV Nusantara Jaya memiliki 3 unit DG Set @ 1.500 kW. Saat berlayar normal, 2 unit beroperasi. Saat muat-bongkar dengan crane, semua 3 unit dapat beroperasi paralel.',
+    diagram:'[Diesel Engine] ──coupling── [Alternator]\n     ↓                          ↓\n[Governor]               [AVR + PMG]\n     ↓                          ↓\n60 Hz Constant        440V Constant',
+    specs:[{k:'Total Installed',v:'3 × 1.500 kW = 4.500 kW'},{k:'Voltage Output',v:'440V AC, 3 Phase'},{k:'Power Factor',v:'0.8 Lagging'},{k:'Fuel Consumption',v:'~250 g/kWh'}]
+  },
+  'avr-detail':{
+    tag:'Voltage Regulation',
+    title:'AVR – Automatic Voltage Regulator',
+    eng:'Automatic Voltage Regulator (Excitation Control System)',
+    desc:'AVR bekerja dalam loop tertutup (closed loop feedback). Sensor tegangan membaca tegangan output generator. Error amplifier membandingkan dengan set point 440V. Controller menyesuaikan arus eksitasi melalui exciter untuk mengoreksi tegangan.',
+    fungsi:'Menjaga tegangan generator stabil pada 440V (±1%) dalam kondisi beban berubah, starting motor besar, atau saat sinkronisasi. Juga mengatur reactive power sharing saat paralel.',
+    contoh:'Saat ballast pump 132 kW distart DOL, arus starting 6× FLA menyebabkan voltage dip. AVR mendeteksi dalam <50ms dan menaikkan eksitasi untuk memulihkan tegangan.',
+    diagram:'Vout Sensing → PT/CT\n→ Error Amp (Vset - Vout)\n→ PID Controller\n→ SCR Exciter Driver\n→ Field Winding Current\n→ Generator EMF → Vout = 440V',
+    specs:[{k:'Voltage Regulation',v:'< ±1% (steady state)'},{k:'Transient Drop',v:'< 15% (rated load step)'},{k:'Recovery Time',v:'< 1.5 seconds'},{k:'Type',v:'Digital AVR (DECS)'}]
+  },
+  'pmg-detail':{
+    tag:'Excitation System',
+    title:'PMG – Permanent Magnet Generator',
+    eng:'Permanent Magnet Generator (Sub-exciter / PMG)',
+    desc:'PMG adalah generator kecil dengan magnet permanen (tidak memerlukan eksitasi eksternal) yang dipasang pada ujung shaft generator utama. PMG menghasilkan AC yang digunakan sebagai sumber daya untuk AVR dan sistem eksitasi.',
+    fungsi:'Memberikan sumber daya yang independen untuk AVR sehingga generator dapat membangun tegangan bahkan dari kondisi tanpa sisa magnetisme (residual magnetism).',
+    contoh:'Saat generator baru dihidupkan dari kondisi mati total (dead ship condition), PMG memastikan AVR mendapat daya untuk membangun eksitasi dan tegangan generator naik ke 440V.',
+    diagram:'Main Shaft → PMG Rotor (Permanent Magnet)\n→ PMG Stator → ~50–120V AC\n→ Rectifier → DC Supply to AVR\n→ AVR → Controls Main Exciter\n→ Main Generator Output: 440V',
+    specs:[{k:'Output Voltage',v:'50–120V AC (typical)'},{k:'Function',v:'Independent excitation source'},{k:'Advantage',v:'Self-excited (no external supply)'},{k:'Standard',v:'IEC 60034'}]
+  },
+  'sync-detail':{
+    tag:'Parallel Operation',
+    title:'Synchronization',
+    eng:'Generator Synchronization (Paralleling Process)',
+    desc:'Synchronization (sinkronisasi) adalah proses menyamakan empat parameter generator incoming dengan busbar yang sudah beroperasi sebelum ACB ditutup. Jika sinkronisasi dilakukan saat parameter tidak sama, terjadi arus sinkronisasi yang sangat besar yang dapat merusak generator.',
+    fungsi:'Memungkinkan dua atau lebih generator beroperasi paralel untuk berbagi beban (load sharing). Wajib dilakukan saat akan menghidupkan generator tambahan saat beban meningkat.',
+    contoh:'Saat kapal akan berlabuh dan crane mulai beroperasi, engineer menghidupkan DG2 dan menyinkronkannya dengan DG1 yang sudah beroperasi sebelum keduanya berbagi beban.',
+    diagram:'Parameter yang harus sama:\n1. Voltage: 440V ± 1%\n2. Frequency: 60Hz ± 0.5Hz\n3. Phase Angle: 0° (in phase)\n4. Phase Sequence: R-S-T sama\n→ Synchroscope/Sync Check Relay\n→ Close ACB → Parallel Operation',
+    specs:[{k:'Voltage Match',v:'± 1% dari Busbar'},{k:'Frequency Match',v:'± 0.5 Hz dari Busbar'},{k:'Phase Angle',v:'< 5° (in phase)'},{k:'Method',v:'Synchroscope / Auto Sync'}]
+  },
+  loadshare:{
+    tag:'Load Management',
+    title:'Load Sharing',
+    eng:'Active Power Load Sharing (kW Sharing)',
+    desc:'Load Sharing adalah mekanisme pembagian beban aktif (kW) secara proporsional antara dua atau lebih generator yang beroperasi paralel. Dilakukan dengan mengatur governor setting masing-masing diesel engine.',
+    fungsi:'Mencegah satu generator kelebihan beban (overload) sementara yang lain underload. Memastikan efisiensi operasional optimal dan umur mesin lebih panjang.',
+    contoh:'DG1 (1.500 kW) dan DG2 (1.500 kW) paralel. Total beban 1.200 kW. Dengan load sharing, DG1 menanggung 600 kW dan DG2 menanggung 600 kW (50% masing-masing).',
+    diagram:'Load Sharing Controller\n├─ DG1 Power Meter → 600 kW\n└─ DG2 Power Meter → 600 kW\n     ↓ Comparison\nGovernor Adjustment → Speed/Fuel\n→ Equal kW Distribution',
+    specs:[{k:'Droop Setting',v:'3–5% untuk load sharing'},{k:'Imbalance Target',v:'< ±5% antar generator'},{k:'Control',v:'Governor Speed Droop'},{k:'Reactive Power',v:'Shared via AVR Droop'}]
+  },
+  governor:{
+    tag:'Frequency Control',
+    title:'Governor',
+    eng:'Speed Governor (Woodward / Electronic Governor)',
+    desc:'Governor adalah sistem kontrol kecepatan mesin diesel yang menjaga putaran tetap konstan terhadap perubahan beban. Kecepatan putar diesel engine langsung menentukan frekuensi listrik yang dihasilkan generator (60 Hz = 3600 RPM untuk 2-pole generator).',
+    fungsi:'Menjaga frekuensi sistem stabil pada 60 Hz. Saat beban bertambah, kecepatan cenderung turun → governor menambah injeksi bahan bakar. Saat beban berkurang → governor mengurangi bahan bakar.',
+    contoh:'Saat ballast pump besar (132 kW) dihidupkan, beban meningkat mendadak, frekuensi turun ke 59.5 Hz. Governor langsung menambah fuel injection dalam 0.2 detik untuk memulihkan frekuensi ke 60 Hz.',
+    diagram:'Frequency Sensor (60Hz Set Point)\n→ Error: Δf = f_set - f_actual\n→ Electronic Governor Controller\n→ Actuator → Fuel Injection Rack\n→ Engine RPM → Generator Frequency\n→ f = P × N / 60',
+    specs:[{k:'Frequency Set Point',v:'60 Hz'},{k:'Regulation',v:'< ±0.5 Hz (steady state)'},{k:'Response',v:'< 0.2 s (transient)'},{k:'Type',v:'Electronic / Digital Governor'}]
+  },
+  'busbar-detail':{
+    tag:'MSB Component',
+    title:'Busbar System',
+    eng:'Main Busbar + Section Busbar + Emergency Busbar',
+    desc:'Sistem busbar di MSB terdiri dari main busbar (busbar utama), section busbar (untuk segmentasi), dan emergency busbar (busbar darurat). Emergency busbar terpisah dan dapat disuplai dari emergency generator atau battery melalui ATS.',
+    fungsi:'Main busbar mendistribusikan daya ke semua beban normal. Emergency busbar aktif secara otomatis saat blackout untuk menyuplai beban essential seperti bilge pump, fire pump, dan emergency lighting.',
+    contoh:'Saat terjadi blackout (semua generator mati), ATS (Automatic Transfer Switch) memindahkan emergency busbar ke emergency generator yang start otomatis dalam 30 detik.',
+    diagram:'Normal Operation:\nMSB Main Busbar ──── All Loads\n\nBlackout Condition:\nEmergency Generator\n    → ATS → Emergency Busbar\n    → Essential Loads Only',
+    specs:[{k:'Main Busbar',v:'440V, 3 Phase, Cu'},{k:'Emergency Busbar',v:'440V + 220V separate'},{k:'ATS Changeover',v:'< 30 seconds'},{k:'Busbar Isolation',v:'Section CB available'}]
+  },
+  'acb-detail':{
+    tag:'Protection Device',
+    title:'ACB & MCCB',
+    eng:'Air Circuit Breaker (ACB) & Molded Case Circuit Breaker (MCCB)',
+    desc:'ACB (Air Circuit Breaker) digunakan untuk kapasitas besar (>630A) di MSB, dapat dibuka/ditutup dari jarak jauh secara elektris. MCCB (Molded Case Circuit Breaker) untuk kapasitas menengah (16–630A), umumnya operasi manual, digunakan di sub-panel dan MCC.',
+    fungsi:'Proteksi overcurrent dan short circuit. ACB untuk generator feeder dan main incomer. MCCB untuk distribution feeder ke sub-panel dan MCC.',
+    contoh:'Generator 1.500 kW pada 440V memiliki arus nominal ~2.460A. ACB 2.500A dipasang sebagai generator breaker di MSB dengan setting thermal 110% dan magnetic 800%.',
+    diagram:'ACB (Generator Breaker):\n- Thermal Release: 110-125% In\n- Magnetic Release: 500-800% In\n- Shunt Trip: Remote trip via relay\n\nMCCB (Distribution):\n- Thermal: bimetal element\n- Magnetic: solenoid',
+    specs:[{k:'ACB Range',v:'> 630A – 6.300A'},{k:'MCCB Range',v:'16A – 630A'},{k:'Breaking Capacity',v:'25–65 kA (shipboard)'},{k:'Standard',v:'IEC 60947-2'}]
+  },
+  'relay-detail':{
+    tag:'Protection System',
+    title:'Protection Relay',
+    eng:'Protective Relay (Overcurrent, Earth Fault, Reverse Power)',
+    desc:'Protection relay adalah perangkat yang memonitor parameter listrik dan memberikan sinyal trip ke circuit breaker saat terdeteksi kondisi abnormal. Di kapal modern, relay proteksi berbasis digital (numerical relay) dengan komunikasi Modbus/IEC 61850.',
+    fungsi:'Melindungi generator, busbar, kabel, dan beban dari kondisi berbahaya seperti overcurrent, earth fault, reverse power, under/over voltage, under/over frequency.',
+    contoh:'Overcurrent relay generator disetting pada 130% arus nominal untuk alarm dan 150% untuk trip. Earth fault relay memberikan alarm pada arus bocor >0.5A (first fault) dan trip >5A (second fault).',
+    diagram:'Current Transformer (CT) / Voltage Transformer (PT)\n    ↓ Input Signal\nNumerical Relay (Measurement + Logic)\n    ↓ Trip/Alarm Signal\nACB / MCCB Shunt Trip\n    ↓ Circuit Interrupted',
+    specs:[{k:'Types on Ship',v:'50/51 OC, 64 EF, 32 RP, 27/59 UV/OV'},{k:'Technology',v:'Digital Numerical Relay'},{k:'Communication',v:'Modbus RTU / IEC 61850'},{k:'Standard',v:'IEC 60255'}]
+  },
+  'trans-stepdown':{
+    tag:'Transformer',
+    title:'Step-Down Transformer',
+    eng:'Step-Down Power Transformer (440V/220V, 3-Phase to 1-Phase)',
+    desc:'Step-Down Transformer menurunkan tegangan dari level distribusi utama (440V) ke level yang lebih rendah (220V) untuk keperluan penerangan dan peralatan 1 phase. Umumnya menggunakan koneksi Delta-Star (Δ-Y) atau Scott-T untuk distribusi 1 phase dari sistem 3 phase.',
+    fungsi:'Menyediakan tegangan 220V AC untuk lighting panel, power socket akomodasi, galley, dan peralatan 1 phase lainnya yang tidak bisa langsung menggunakan tegangan 440V.',
+    contoh:'Lighting transformer 440V/220V 100 kVA dipasang di MSB. Output 220V disalurkan ke lighting panel di setiap dek (navigasi deck, boat deck, accommodation, engine room).',
+    diagram:'440V AC 3 Phase\n    ↓\n[Transformer] Δ/Y or Scott-T\n    ↓\n220V AC 1 Phase\n    ↓\n[Lighting Panel]\n→ Fluorescent / LED Fixtures',
+    specs:[{k:'Primary',v:'440V, 3 Phase, 60Hz'},{k:'Secondary',v:'220V, 1 Phase, 60Hz'},{k:'Capacity',v:'50–200 kVA typical'},{k:'Insulation Class',v:'F class (maritime grade)'}]
+  },
+  'trans-iso':{
+    tag:'Safety Transformer',
+    title:'Isolation Transformer',
+    eng:'Isolation Transformer (Galvanic Isolation / IT System)',
+    desc:'Isolation Transformer memberikan isolasi galvanik (pemisahan listrik) antara dua rangkaian tanpa mengubah tegangan. Sistem kapal menggunakan IT system (Isolated Terra / tidak membumi) yang memerlukan isolation transformer untuk koneksi ke jaringan IT-N.',
+    fungsi:'Mencegah korosi elektrolitik pada lambung baja kapal akibat stray current. Melindungi awak kapal dari sengatan listrik. Memisahkan sistem listrik sensitif dari gangguan pada main system.',
+    contoh:'Shore power connection menggunakan isolation transformer untuk memisahkan jaringan listrik kapal dari jaringan pelabuhan. Hal ini mencegah stray current yang menyebabkan korosi pada lambung dan baling-baling kapal.',
+    diagram:'Shore Grid (Earthed)\n    ↓\n[Isolation Transformer]\n(Primary Earthed, Secondary Floating)\n    ↓\nShip System (IT – Unearthed)\n→ No DC Path for Stray Current',
+    specs:[{k:'Ratio',v:'1:1 (same voltage)'},{k:'Purpose',v:'Galvanic isolation'},{k:'System',v:'IT (Isolated Terra)'},{k:'Anti-corrosion',v:'Prevents electrolytic corrosion'}]
+  },
+  'trans-battery':{
+    tag:'Battery System',
+    title:'Battery Charger Transformer',
+    eng:'Battery Charging Transformer (AC/DC Converter Input)',
+    desc:'Transformator khusus untuk sistem pengisian baterai yang menurunkan tegangan AC ke level rendah sebelum disearahkan oleh rectifier (penyearah) menjadi DC untuk mengisi baterai panel kontrol, UPS, dan emergency battery.',
+    fungsi:'Menyediakan tegangan AC yang sesuai sebagai input rectifier charger. Memberikan isolasi galvanik antara jaringan AC kapal dengan sistem DC baterai.',
+    contoh:'Battery charger 24V DC untuk panel alarm menggunakan transformer 220V AC → 30V AC, kemudian bridge rectifier menghasilkan ~27V DC untuk float charging baterai VRLA.',
+    diagram:'220V AC\n    ↓\n[Charging Transformer]\n220V → 28-30V AC\n    ↓\n[Bridge Rectifier]\n    ↓\n[Filter Capacitor]\n    ↓\n[Voltage Regulator]\n    ↓\n24V DC → Battery',
+    specs:[{k:'Input',v:'220V AC, 1 Phase'},{k:'Output (AC)',v:'24–30V AC'},{k:'Final DC Output',v:'24V / 27.2V float'},{k:'Charging Type',v:'Constant Voltage Float'}]
+  },
+  'trans-shore':{
+    tag:'Shore Power',
+    title:'Shore Power Transformer',
+    eng:'Shore Connection Transformer / Frequency Converter',
+    desc:'Shore Power (listrik dari darat/pelabuhan) memungkinkan kapal mematikan generator saat di pelabuhan untuk menghemat bahan bakar dan mengurangi emisi. Transformator shore power menyesuaikan perbedaan tegangan, dan frequency converter menyesuaikan perbedaan frekuensi.',
+    fungsi:'Menghubungkan sistem listrik kapal (440V/60Hz) dengan jaringan listrik pelabuhan yang mungkin berbeda (380V/50Hz atau 6.6kV/60Hz) secara aman.',
+    contoh:'Di pelabuhan Jepang, jaringan listrik 6.6kV/60Hz disambungkan ke kapal melalui shore transformer 6.6kV/440V. Di pelabuhan Eropa, 380V/50Hz memerlukan frequency converter ke 60Hz.',
+    diagram:'Port Grid (Variable: 380-6600V, 50 or 60Hz)\n    ↓\n[Shore Box / Shore Cable]\n    ↓\n[Shore Power Transformer]\n    ↓\n[Frequency Converter (if needed)]\n    ↓\nShip MSB Busbar 440V/60Hz',
+    specs:[{k:'IMO Standard',v:'IEC 80005-1'},{k:'Port Voltage',v:'6.6kV / 11kV (HV Shore)'},{k:'Ship Side',v:'440V via transformer'},{k:'Benefit',v:'Zero emission at berth'}]
+  },
+  'battery-bank':{
+    tag:'DC System',
+    title:'Battery Bank',
+    eng:'Lead-Acid / VRLA / Li-Ion Battery Bank (Emergency Power Source)',
+    desc:'Battery Bank adalah kumpulan sel baterai yang dihubungkan seri/paralel untuk menyediakan daya DC cadangan. Di kapal, baterai digunakan untuk emergency power, starting generator darurat, UPS navigasi, dan sistem alarm. SOLAS mensyaratkan kapasitas minimum baterai untuk keperluan emergency.',
+    fungsi:'Menyediakan sumber daya DC yang tidak terinterupsi untuk sistem kritis saat main power gagal. Emergency battery harus mampu menyuplai beban essential minimum 30 menit (SOLAS).',
+    contoh:'Battery bank 24V DC terdiri dari 12 sel 2V/200Ah yang dihubungkan seri. Digunakan untuk panel alarm kapal, navigasi lights darurat, dan starting circuit emergency generator.',
+    diagram:'12 × 2V Cell (Series) = 24V DC\n        ↓\n[Battery Bank 24V / 200Ah]\n        ↓\n[Battery Charger] ←── 220V AC\n        ↓\n24V DC Bus\n├─ Control Panel\n├─ Alarm System\n└─ Navigation Lights',
+    specs:[{k:'Type',v:'VRLA (Valve Regulated Lead Acid)'},{k:'Voltage',v:'24V DC (12 × 2V cell)'},{k:'Capacity',v:'Min sesuai SOLAS Reg II-1'},{k:'GMDSS Battery',v:'Min 6 jam kapasitas'}]
+  },
+  'charger-detail':{
+    tag:'Charging System',
+    title:'Battery Charger',
+    eng:'Automatic Battery Charger (Float / Equalizing Charging)',
+    desc:'Battery charger mengisi baterai secara otomatis menggunakan dua mode: Float Charging (pemeliharaan tegangan konstan saat baterai penuh, biasanya 2.25V/sel) dan Equalizing/Boost Charging (pengisian penuh setelah discharge besar, biasanya 2.35–2.40V/sel).',
+    fungsi:'Menjaga baterai dalam kondisi terisi penuh dan siap digunakan kapan saja. Charger otomatis berpindah antara float mode dan boost mode sesuai kondisi baterai.',
+    contoh:'Setelah blackout test dimana battery bank di-discharge, charger beralih ke equalizing mode untuk mengisi penuh dalam 8–10 jam, kemudian kembali ke float mode untuk maintenance charge.',
+    diagram:'220V AC Input\n    ↓\n[Transformer] → [Rectifier] → [Filter]\n    ↓\n[Voltage Regulator / Charger Controller]\n    ↓\nFloat Mode: 27.2V DC (2.27V/cell × 12)\nBoost Mode: 28.8V DC (2.40V/cell × 12)\n    ↓\nBattery Bank',
+    specs:[{k:'Float Voltage',v:'2.25–2.27 V/cell'},{k:'Equalizing Voltage',v:'2.35–2.40 V/cell'},{k:'Charge Current',v:'10–20% of Ah capacity'},{k:'Protection',v:'Over-voltage, Over-temp, Over-current'}]
+  },
+  'ups-detail':{
+    tag:'Uninterruptible Power',
+    title:'UPS',
+    eng:'Uninterruptible Power Supply (Online / Offline UPS)',
+    desc:'UPS (Uninterruptible Power Supply) menyediakan daya AC tanpa gangguan ke peralatan kritis bahkan saat main power terputus. UPS online (double conversion) mengkonversi AC→DC→AC terus menerus sehingga tidak ada transfer delay. UPS offline hanya aktif saat main power gagal.',
+    fungsi:'Melindungi ECDIS, radar, GMDSS, sistem alarm kapal, dan komputer IAS dari gangguan tegangan, blackout, dan voltage spike. Memberi waktu yang cukup untuk memulihkan main power.',
+    contoh:'UPS 3 kVA 220V AC online melindungi ECDIS (Electronic Chart Display) dan GMDSS VHF radio. Saat blackout, UPS menyediakan daya dari internal battery selama 30–60 menit.',
+    diagram:'Main AC 220V\n    ↓\n[Rectifier] → DC Bus ← [Battery Bank]\n    ↓\n[Inverter]\n    ↓\nClean AC 220V Output\n→ Navigation Equipment\n→ Alarm System\n→ IAS/SCADA Computer',
+    specs:[{k:'UPS Type',v:'Online (Double Conversion)'},{k:'Output',v:'220V AC, 50/60Hz'},{k:'Backup Time',v:'30–120 min (tergantung load)'},{k:'Application',v:'ECDIS, GMDSS, IAS, Alarms'}]
+  }
+};
+
+function openModal(id){
+  const d=modals[id];
+  if(!d)return;
+  const specsHtml=d.specs?`<div class="modal-specs">${d.specs.map(s=>`<div class="mspec"><div class="mspec-key">${s.k}</div><div class="mspec-val">${s.v}</div></div>`).join('')}</div>`:'';
+  document.getElementById('modalContent').innerHTML=`
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <span class="modal-tag">${d.tag}</span>
+    <div class="modal-title">${d.title}</div>
+    <div class="modal-eng">${d.eng}</div>
+    <div class="modal-section">
+      <h4>Pengertian</h4>
+      <p>${d.desc}</p>
+    </div>
+    <div class="modal-section">
+      <h4>Fungsi di Kapal</h4>
+      <p>${d.fungsi}</p>
+    </div>
+    <div class="modal-section">
+      <h4>Contoh Penggunaan Nyata (MV Nusantara Jaya)</h4>
+      <p>${d.contoh}</p>
+    </div>
+    <div class="modal-section">
+      <h4>Diagram Sederhana</h4>
+      <div class="modal-diagram">${d.diagram}</div>
+    </div>
+    ${specsHtml?`<div class="modal-section"><h4>Spesifikasi Teknis</h4>${specsHtml}</div>`:''}
+  `;
+  document.getElementById('modalOverlay').classList.add('active');
+  document.body.style.overflow='hidden';
+}
+function closeModal(){
+  document.getElementById('modalOverlay').classList.remove('active');
+  document.body.style.overflow='';
+}
+function closeModalOutside(e){
+  if(e.target.id==='modalOverlay')closeModal();
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+
+// GLOSSARY DATA
+const glossaryData=[
+  {term:'Alternator',arti:'Generator AC (Arus Bolak-balik)',fungsi:'Mengubah energi mekanik menjadi energi listrik AC'},
+  {term:'ACB (Air Circuit Breaker)',arti:'Pemutus Daya Udara',fungsi:'Circuit breaker kapasitas besar di MSB untuk generator feeder'},
+  {term:'AVR (Automatic Voltage Regulator)',arti:'Pengatur Tegangan Otomatis',fungsi:'Menstabilkan tegangan output generator pada 440V'},
+  {term:'Ballast Pump',arti:'Pompa Ballast (pengisi/pembuang air ballast)',fungsi:'Mengatur stabilitas dan trim kapal dengan memindahkan air ballast'},
+  {term:'Busbar',arti:'Rel Konduktor Tembaga Utama',fungsi:'Titik pengumpul dan distribusi daya di MSB'},
+  {term:'Battery Charger',arti:'Pengisi Baterai Otomatis',fungsi:'Menjaga baterai terisi penuh untuk emergency power'},
+  {term:'Bow Thruster',arti:'Pendorong Haluan Kapal',fungsi:'Membantu manuver kapal di pelabuhan tanpa bantuan tug'},
+  {term:'Circuit Breaker',arti:'Pemutus Sirkuit Otomatis',fungsi:'Melindungi rangkaian listrik dari arus lebih dan hubung singkat'},
+  {term:'CT (Current Transformer)',arti:'Transformator Arus',fungsi:'Menurunkan arus besar ke level aman untuk pengukuran relay'},
+  {term:'DC (Direct Current)',arti:'Arus Searah',fungsi:'Digunakan untuk panel kontrol, baterai, dan sistem navigasi'},
+  {term:'Diode Rectifier',arti:'Penyearah Dioda (tidak terkontrol)',fungsi:'Mengkonversi AC ke DC secara pasif menggunakan dioda'},
+  {term:'DOL (Direct On-Line Starter)',arti:'Starter Langsung (motor langsung ke jaringan)',fungsi:'Menghidupkan motor kecil langsung dari supply 440V'},
+  {term:'DWT (Dead Weight Tonnage)',arti:'Bobot Mati Kapal',fungsi:'Ukuran kapasitas angkut total kapal dalam ton'},
+  {term:'Earth Fault',arti:'Gangguan Tanah / Kebocoran Arus ke Badan Kapal',fungsi:'Kondisi berbahaya dimana arus mengalir dari conductor ke ground'},
+  {term:'ECDIS',arti:'Electronic Chart Display and Information System',fungsi:'Sistem navigasi peta elektronik wajib di kapal modern'},
+  {term:'EMF (Electromotive Force)',arti:'Gaya Gerak Listrik (GGL)',fungsi:'Tegangan yang dihasilkan oleh generator melalui induksi elektromagnetik'},
+  {term:'FLA (Full Load Ampere)',arti:'Arus pada Beban Penuh',fungsi:'Referensi setting proteksi thermal overload motor'},
+  {term:'Frequency',arti:'Frekuensi (siklus per detik, Hz)',fungsi:'Parameter kualitas listrik kapal, nominal 60 Hz'},
+  {term:'Generator',arti:'Pembangkit Listrik (Alternator)',fungsi:'Menghasilkan AC 440V dari putaran diesel engine'},
+  {term:'GMDSS',arti:'Global Maritime Distress and Safety System',fungsi:'Sistem komunikasi darurat kapal yang wajib per SOLAS'},
+  {term:'Governor',arti:'Pengatur Kecepatan Mesin Diesel',fungsi:'Menjaga frekuensi listrik 60 Hz dengan mengontrol RPM engine'},
+  {term:'IAS (Integrated Automation System)',arti:'Sistem Otomasi Terpadu Kapal',fungsi:'Monitoring dan kontrol terpusat semua sistem kapal dari bridge/ECR'},
+  {term:'IT System',arti:'Isolated Terra (Sistem Tidak Membumi)',fungsi:'Standar kelistrikan kapal dimana jaringan tidak terhubung langsung ke badan kapal'},
+  {term:'kVA (kiloVolt-Ampere)',arti:'Daya Semu (kilo Volt Ampere)',fungsi:'Satuan kapasitas transformer dan generator sebelum diperhitungkan power factor'},
+  {term:'kW (kiloWatt)',arti:'Daya Aktif (kilo Watt)',fungsi:'Daya nyata yang digunakan beban, kW = kVA × PF'},
+  {term:'Load Sharing',arti:'Pembagian Beban antar Generator Paralel',fungsi:'Memastikan setiap generator menanggung beban proporsional saat paralel'},
+  {term:'MCCB (Molded Case Circuit Breaker)',arti:'Pemutus Daya Rumahan (ukuran sedang)',fungsi:'Circuit breaker 16-630A untuk distribusi sub-panel dan MCC'},
+  {term:'MCC (Motor Control Center)',arti:'Pusat Kontrol Motor',fungsi:'Panel yang memusatkan starter dan breaker untuk banyak motor'},
+  {term:'MSB (Main Switch Board)',arti:'Panel Distribusi Utama Kapal',fungsi:'Pusat penerimaan daya dari generator dan distribusi ke seluruh kapal'},
+  {term:'Neutral',arti:'Netral (titik bintang, 0V referensi)',fungsi:'Titik referensi tegangan dalam sistem AC, biasanya tidak membumi pada kapal'},
+  {term:'Overload',arti:'Kelebihan Beban (arus > nominal)',fungsi:'Kondisi motor/kabel mengalir arus melebihi rating, menyebabkan panas berlebih'},
+  {term:'PMG (Permanent Magnet Generator)',arti:'Generator Magnet Permanen (sub-generator)',fungsi:'Sumber daya independen untuk AVR agar eksitasi tidak terganggu'},
+  {term:'Power Factor (PF)',arti:'Faktor Daya (cos φ)',fungsi:'Perbandingan daya aktif terhadap daya semu, ideal = 1.0'},
+  {term:'PT (Potential Transformer)',arti:'Transformator Tegangan (untuk pengukuran)',fungsi:'Menurunkan tegangan tinggi ke level aman untuk voltmeter dan relay'},
+  {term:'Rectifier',arti:'Penyearah (AC ke DC Converter)',fungsi:'Mengkonversi arus bolak-balik (AC) menjadi arus searah (DC)'},
+  {term:'Reverse Power Relay',arti:'Relay Anti-Putaran Balik Daya',fungsi:'Melindungi generator dari beroperasi sebagai motor saat engine mati'},
+  {term:'RPM (Revolution Per Minute)',arti:'Putaran Per Menit',fungsi:'Kecepatan putar engine diesel, menentukan frekuensi generator'},
+  {term:'SCR (Silicon Controlled Rectifier)',arti:'Penyearah Terkontrol Silikon (Thyristor)',fungsi:'Rectifier yang dapat dikontrol sudut penyalaannya untuk mengatur output DC'},
+  {term:'Short Circuit',arti:'Hubung Singkat (arus sangat besar)',fungsi:'Kondisi darurat saat dua konduktor berbeda potensial terhubung langsung'},
+  {term:'SOLAS',arti:'Safety of Life at Sea (Keselamatan Jiwa di Laut)',fungsi:'Konvensi internasional IMO yang mengatur standar keselamatan kapal'},
+  {term:'Soft Starter',arti:'Starter Lunak (Electronic Soft Start)',fungsi:'Menaikkan tegangan motor secara bertahap untuk mengurangi arus starting'},
+  {term:'Star-Delta (Y-Δ)',arti:'Starter Bintang-Segitiga',fungsi:'Mengurangi arus starting motor 3 phase hingga 1/3 dari DOL'},
+  {term:'Synchronization',arti:'Sinkronisasi Generator',fungsi:'Proses menyamakan V, f, fase sebelum generator paralel ke busbar'},
+  {term:'Thyristor',arti:'SCR (Semiconductor Switching Device)',fungsi:'Komponen semikonduktor untuk rectifier terkontrol dan soft starter'},
+  {term:'Transformer',arti:'Transformator (pengubah tegangan)',fungsi:'Menaikkan atau menurunkan tegangan AC menggunakan prinsip induksi elektromagnetik'},
+  {term:'UPS (Uninterruptible Power Supply)',arti:'Sumber Daya Tak Terputus',fungsi:'Menyediakan daya AC tanpa interupsi saat main power gagal'},
+  {term:'VFD (Variable Frequency Drive)',arti:'Penggerak Frekuensi Variabel (Inverter)',fungsi:'Mengontrol kecepatan motor dengan mengubah frekuensi dan tegangan'},
+  {term:'VRLA Battery',arti:'Baterai Lead-Acid Berkatup Tertutup',fungsi:'Baterai maintenance-free untuk emergency dan UPS di kapal'},
+  {term:'Voltage Drop',arti:'Jatuh Tegangan (penurunan tegangan sepanjang kabel)',fungsi:'Perlu diperhitungkan dalam desain kabel agar tegangan di beban tidak terlalu rendah'},
+  {term:'Winding',arti:'Kumparan (belitan kawat)',fungsi:'Bagian aktif transformer dan generator dimana EMF dibangkitkan'},
+];
+
+function renderGlossary(data){
+  const g=document.getElementById('glossaryGrid');
+  g.innerHTML=data.map(d=>`
+    <div class="gloss-item">
+      <div class="gloss-term">${d.term}</div>
+      <div class="gloss-arti">→ ${d.arti}</div>
+      <div class="gloss-fungsi">${d.fungsi}</div>
+    </div>
+  `).join('');
+}
+renderGlossary(glossaryData);
+
+function filterGlossary(){
+  const q=document.getElementById('glossSearch').value.toLowerCase();
+  const filtered=glossaryData.filter(d=>
+    d.term.toLowerCase().includes(q)||
+    d.arti.toLowerCase().includes(q)||
+    d.fungsi.toLowerCase().includes(q)
+  );
+  renderGlossary(filtered);
+}
+</script>
+</body>
+</html>
